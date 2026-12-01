@@ -4835,6 +4835,256 @@ The LORD commands the kings and <span class="tooltip">judges of the earth<span c
 </details>
 `
     },
+{   label: "Psalm 2:11",
+    title: "Serve the LORD with Fear",
+    image: "lyre.png",
+    genre: "Royal",
+    parallelism: "Synonymous",
+    conditions: ["fear", "false security", "need for forgiveness"],
+    conditionAngle: "names not serving God with fear on a hard day, doing what He forbids and failing to do what He commands because you fear what a person can do to you more than you fear God, and rejoicing without trembling on a good day by trusting what you have instead of God &#8212; and points to Jesus, who died for your sins and delivered you from slavery to the fear of death; the prayer then asks God to forgive you for Jesus' sake and keep you fearing, loving and trusting Him above all, commends you into His hands, and ends serving Him and rejoicing in Him.",
+    text: `
+      <div class="verse-row">
+        <div class="verse-num">2:11</div>
+        <div class="verse-content"><div data-verse-swap="0"></div></div>
+      </div>
+    `,
+    versions: {
+      ESV: [`Serve the LORD with fear,<br>and rejoice with trembling.<br><small>(ESV)</small>`],
+      KJV: [`Serve the LORD with fear, and rejoice with trembling.<br><small>(KJV)</small>`],
+      NASB: [`Serve the LORD with reverence<br>And rejoice with trembling.<br><small>(NASB)</small>`],
+      NIV: [`Serve the LORD with fear<br>and celebrate his rule with trembling.<br><small>(NIV)</small>`],
+      MT: [`<span class="hebrew-text" dir="rtl">עִבְדוּ אֶת־יְהוָה בְּיִרְאָה וְגִילוּ בִּרְעָדָה</span><br><small>(MT &#8212; Masoretic Text)</small>`]
+    },
+    insight: `
+<details class="study-section">
+<summary>Word Analysis</summary>
+<br>
+<span class="tooltip">
+    <strong>Serve</strong>
+    <span class="tooltiptext">
+        <span class="hebrew-row">
+            <span class="hebrew-text" dir="rtl">עִבְדוּ</span>
+            <span class="transliteration">('ivdu)</span>
+        </span>
+        <span class="definition-list">
+            Qal imperative, masculine plural, of <span dir="rtl">עָבַד</span> ('abad), "work, serve."
+        </span>
+        <span class="tt-divider"></span>
+        <small class="references">
+            Biblical Usage: Psalm 100:2, "Serve the LORD with gladness!" &#8212; the same command and stem, also with the LORD as its object and followed by "with" and a noun
+        </small>
+    </span>
+</span>
+the
+<span class="tooltip">
+    <strong>LORD</strong>
+    <span class="tooltiptext">
+        <span class="hebrew-row">
+            <span class="hebrew-text" dir="rtl">יְהוָה</span>
+            <span class="transliteration">(YHWH)</span>
+        </span>
+        <span class="definition-list">
+            The covenant name of God &#8212; I AM / He Who Is.
+        </span>
+        <span class="tt-divider"></span>
+        <small class="references">
+            Biblical Usage: Exodus 3:14, Exodus 6:2-3, Isaiah 42:8
+        </small>
+    </span>
+</span>
+<span class="tooltip">
+    <strong>with fear</strong>
+    <span class="tooltiptext">
+        <span class="hebrew-row">
+            <span class="hebrew-text" dir="rtl">בְּיִרְאָה</span>
+            <span class="transliteration">(beyir'ah)</span>
+        </span>
+        <span class="definition-list">
+            The prefix <span dir="rtl">בְּ</span>, "with," plus <span dir="rtl">יִרְאָה</span> (yir'ah), a feminine singular noun meaning "fear." When God is the one feared, the word can also mean "reverence."
+        </span>
+        <span class="tt-divider"></span>
+        <small class="references">
+            Biblical Usage: Psalm 34:11, "I will teach you the fear of the LORD" &#8212; the same noun
+        </small>
+    </span>
+</span>,
+<span class="tooltip">
+    <strong>and rejoice</strong>
+    <span class="tooltiptext">
+        <span class="hebrew-row">
+            <span class="hebrew-text" dir="rtl">וְגִילוּ</span>
+            <span class="transliteration">(wegilu)</span>
+        </span>
+        <span class="definition-list">
+            The prefix <span dir="rtl">וְ</span>, "and," plus the Qal imperative, masculine plural, of <span dir="rtl">גִּיל</span> (gil), "rejoice."
+        </span>
+        <span class="tt-divider"></span>
+        <small class="references">
+            Biblical Usage: Isaiah 65:18, "But be glad and rejoice forever in that which I create" &#8212; "rejoice" is the same form
+        </small>
+    </span>
+</span>
+<span class="tooltip">
+    <strong>with trembling</strong>
+    <span class="tooltiptext">
+        <span class="hebrew-row">
+            <span class="hebrew-text" dir="rtl">בִּרְעָדָה</span>
+            <span class="transliteration">(bir'adah)</span>
+        </span>
+        <span class="definition-list">
+            The prefix <span dir="rtl">בְּ</span>, "with," plus <span dir="rtl">רְעָדָה</span> (re'adah), a feminine singular noun meaning "trembling," a shudder.
+        </span>
+        <span class="tt-divider"></span>
+        <small class="references">
+            Biblical Usage: Psalm 48:6, "Trembling took hold of them there" &#8212; the same noun
+        </small>
+    </span>
+</span>.
+<p>
+  <span class="selah-marker">
+    <em>SELAH</em>
+  </span>
+</p>
+</details>
+<details class="study-section">
+<summary>Insight</summary>
+<p>
+<span id="cite-1" class="cite-anchor">Through the psalmist, the LORD commands the kings and rulers of the earth to serve Him with fear and to "rejoice with trembling."<sup class="ref"><a href="#ref-1">[1]</a></sup></span> <span id="cite-2" class="cite-anchor">Earlier in the psalm, the kings and rulers of the earth set themselves against the LORD and His <span class="tooltip">Anointed<span class="tooltiptext"><span class="definition-list">The King whom the LORD chose and set apart; the Christ.</span></span></span>.<sup class="ref"><a href="#ref-2">[2]</a></sup></span> <span id="cite-3" class="cite-anchor">God holds them in <span class="tooltip">derision<span class="tooltiptext"><span class="definition-list">Scorn for their plot.</span></span></span> and will speak to them in His <span class="tooltip">wrath<span class="tooltiptext"><span class="definition-list">A picture of the LORD's judgment against the rebels.</span></span></span>.<sup class="ref"><a href="#ref-3">[3]</a></sup></span> <span id="cite-4" class="cite-anchor">Yet these rebellious kings and rulers are the only people in Psalm 2 whom the LORD commands to rejoice.<sup class="ref"><a href="#ref-4">[4]</a></sup></span>
+</p>
+<p>
+  <span class="selah-marker">
+    <em>SELAH</em>
+  </span>
+</p>
+</details>
+<details class="study-section">
+<summary>Fulfillment</summary>
+
+<p>
+In Psalm 2:11 the LORD commands the kings of the earth to serve Him with fear. <span id="cite-5" class="cite-anchor">To fear the LORD means to <span class="tooltip">revere<span class="tooltiptext"><span class="definition-list">Honor the LORD with awe as the holy God.</span></span></span> the LORD and to <span class="tooltip">trust<span class="tooltiptext"><span class="definition-list">Rely on the LORD and His promises.</span></span></span> in Him.<sup class="ref"><a href="#ref-5">[5]</a></sup></span> <span id="cite-6" class="cite-anchor">Apart from Christ, every reader lacks this fear of the LORD and this trust in the LORD, and that lack is itself <span class="tooltip">sin<span class="tooltiptext"><span class="definition-list">A wrong against God that condemns the sinner before Him.</span></span></span>.<sup class="ref"><a href="#ref-6">[6]</a></sup></span> <span id="cite-7" class="cite-anchor">Every reader without that fear and trust is therefore among those who <span class="tooltip">disobey<span class="tooltiptext"><span class="definition-list">Refuse to listen to and do what God commands.</span></span></span> the LORD, and the LORD in His <span class="tooltip">righteousness<span class="tooltiptext"><span class="definition-list">Perfect justice in all He does.</span></span></span> makes all who disobey Him tremble.<sup class="ref"><a href="#ref-7">[7]</a></sup></span>
+</p>
+
+<p>
+Even Israel's own king had to learn this fear of the LORD. <span id="cite-8" class="cite-anchor">In the <span class="tooltip">Law of Moses<span class="tooltiptext"><span class="definition-list">The commands God gave Israel through Moses.</span></span></span>, the LORD required the king to read God's Law all the days of his life, in order that the king would learn the fear of the LORD and his heart would not be <span class="tooltip">lifted up<span class="tooltiptext"><span class="definition-list">Raised in pride.</span></span></span> above his fellow Israelites.<sup class="ref"><a href="#ref-8">[8]</a></sup></span> <span id="cite-9" class="cite-anchor">Centuries later, <span class="tooltip">Uzziah<span class="tooltiptext"><span class="definition-list">A king of Judah in the 700s BC.</span></span></span>, a king of David's line, was instructed in the fear of God by <span class="tooltip">Zechariah<span class="tooltiptext"><span class="definition-list">A teacher in Uzziah's day; not Zechariah the prophet, who lived centuries later.</span></span></span>.<sup class="ref"><a href="#ref-9">[9]</a></sup></span> <span id="cite-10" class="cite-anchor">Yet when Uzziah was strong, his heart was lifted up in the pride the Law of Moses had warned against, and he was <span class="tooltip">unfaithful<span class="tooltiptext"><span class="definition-list">Disloyal; Uzziah broke faith with the LORD by entering the temple to burn incense, a duty God gave only to the priests.</span></span></span> to the LORD his God.<sup class="ref"><a href="#ref-10">[10]</a></sup></span> Even Uzziah, who had been taught the fear of God, did not keep the fear that Psalm 2:11 commands the kings of the earth. <span id="cite-11" class="cite-anchor">Therefore Israel still needed a King who would keep the fear of the LORD.<sup class="ref"><a href="#ref-11">[11]</a></sup></span>
+</p>
+
+<p><em>The King Who Delights in the Fear of the LORD</em></p>
+
+<p>
+Through the prophet <span class="tooltip">Isaiah<span class="tooltiptext"><span class="definition-list">A prophet in Judah from the days of King Uzziah.</span></span></span>, the LORD promised the King who would keep the fear of the LORD. <span id="cite-12" class="cite-anchor">Isaiah foretold that this King would <span class="tooltip">come from the family of Jesse<span class="tooltiptext"><span class="definition-list">Isaiah's picture is a new shoot growing from the stump of a cut-down tree: a descendant rising from Jesse's family.</span></span></span>, David's father, and that <span class="tooltip">the Spirit of the LORD<span class="tooltiptext"><span class="definition-list">God the Holy Spirit.</span></span></span> would <span class="tooltip">rest on Him<span class="tooltiptext"><span class="definition-list">Remain on Him, in His human nature.</span></span></span> and give Him knowledge of the LORD and the fear of the LORD.<sup class="ref"><a href="#ref-12">[12]</a></sup></span> <span id="cite-13" class="cite-anchor">Isaiah also wrote that this King would delight in the fear of the LORD.<sup class="ref"><a href="#ref-13">[13]</a></sup></span> <span id="cite-14" class="cite-anchor">In his letter to the Romans, the apostle Paul quotes Isaiah's promise that a <span class="tooltip">descendant of Jesse<span class="tooltiptext"><span class="definition-list">Paul's words are "the root of Jesse," Isaiah's name for the same descendant.</span></span></span> would rise to rule the <span class="tooltip">nations<span class="tooltiptext"><span class="definition-list">The peoples of the world who are not Israel, also called the Gentiles.</span></span></span>, and Paul reveals that this descendant is Christ.<sup class="ref"><a href="#ref-14">[14]</a></sup></span> <span id="cite-15" class="cite-anchor">Therefore Christ, the King of the nations, is the King who delights in the fear of the LORD that Psalm 2:11 commands.<sup class="ref"><a href="#ref-15">[15]</a></sup></span>
+</p>
+
+<p>
+<span id="cite-16" class="cite-anchor">Christ kept God's Law <span class="tooltip">in your place<span class="tooltiptext"><span class="definition-list">Instead of you, as your substitute.</span></span></span>, including the <span class="tooltip">First Commandment<span class="tooltiptext"><span class="definition-list">"You shall have no other gods."</span></span></span>'s call to "fear, love, and trust in God above all things," and in this way Christ kept for you the fear of the LORD that Psalm 2:11 commands and that you lack; through faith, God <span class="tooltip">counts<span class="tooltiptext"><span class="definition-list">Reckons; God declares Christ's obedience to be yours.</span></span></span> Christ's obedience to you as your righteousness.<sup class="ref"><a href="#ref-16">[16]</a></sup></span> <span id="cite-17" class="cite-anchor">And while you were God's <span class="tooltip">enemy<span class="tooltiptext"><span class="definition-list">One opposed to God.</span></span></span>, you were <span class="tooltip">reconciled<span class="tooltiptext"><span class="definition-list">Brought back into peace with God.</span></span></span> to God by the death of His Son.<sup class="ref"><a href="#ref-17">[17]</a></sup></span>
+</p>
+
+<p>
+<span id="cite-18" class="cite-anchor">Through faith in Christ, God's <span class="tooltip">mercy<span class="tooltiptext"><span class="definition-list">God's undeserved kindness to sinners.</span></span></span> makes you, once His enemy, His <span class="tooltip">subject<span class="tooltiptext"><span class="definition-list">One who belongs to the King and lives under His rule.</span></span></span>, and God's mercy causes His subjects to rejoice.<sup class="ref"><a href="#ref-18">[18]</a></sup></span> <span id="cite-19" class="cite-anchor">God's mercy in Christ is the reason the LORD commands the rebellious kings and rulers of the earth in Psalm 2:11 to rejoice.<sup class="ref"><a href="#ref-19">[19]</a></sup></span> <span id="cite-20" class="cite-anchor">The LORD gave the command to rejoice centuries before Christ was born, died and rose again, events you now know from the Gospels.<sup class="ref"><a href="#ref-20">[20]</a></sup></span> <span id="cite-21" class="cite-anchor">Yet the kings had reason to trust the Christ whom God had promised and to rejoice in that promised Christ, as Abraham, who saw what God had promised only from far off, rejoiced to see Christ's day.<sup class="ref"><a href="#ref-21">[21]</a></sup></span> <span id="cite-22" class="cite-anchor">Because of Christ, you rejoice in God's mercy, yet the trembling that Psalm 2:11 commands remains in you in this life, because your <span class="tooltip">sinful nature<span class="tooltiptext"><span class="definition-list">The sin that still clings to you in this life and works against God's will.</span></span></span> still rebels against God.<sup class="ref"><a href="#ref-22">[22]</a></sup></span> <span id="cite-23" class="cite-anchor">Before God you cannot <span class="tooltip">boast<span class="tooltiptext"><span class="definition-list">Claim honor before God for what you have done.</span></span></span> about your own works, least of all about your salvation, and through the apostle Paul God commands fear and trembling for your whole life, in order to keep your sinful nature <span class="tooltip">subdued<span class="tooltiptext"><span class="definition-list">Held down and kept under control.</span></span></span> while you serve Him and your neighbor.<sup class="ref"><a href="#ref-23">[23]</a></sup></span> <span id="cite-24" class="cite-anchor">God, who <span class="tooltip">forgave<span class="tooltiptext"><span class="definition-list">Took away the guilt of your sins and no longer holds them against you.</span></span></span> your sins for Christ's sake, works in you both the desire and the doing of what pleases Him, including service to the LORD with fear and joy with trembling.<sup class="ref"><a href="#ref-24">[24]</a></sup></span>
+</p>
+
+<p>
+  <span class="selah-marker">
+    <em>SELAH</em>
+  </span>
+</p>
+</details>
+<details class="study-section">
+<summary>Lessons</summary>
+
+<p>
+<span id="cite-25" class="cite-anchor">In this psalm the LORD commands the kings of the earth to <span class="tooltip">serve Him with fear<span class="tooltiptext"><span class="definition-list">To obey the LORD as your God, in deep awe of Him.</span></span></span>, and His command reaches <span class="tooltip">you<span class="tooltiptext"><span class="definition-list">You, the reader.</span></span></span> as well.<sup class="ref"><a href="#ref-25">[25]</a></sup></span> <span id="cite-26" class="cite-anchor">Jesus teaches that no one can serve two <span class="tooltip">masters<span class="tooltiptext"><span class="definition-list">Whoever or whatever a person obeys and lives for.</span></span></span>, and serving the LORD therefore leaves no room to serve yourself, your <span class="tooltip">pleasure<span class="tooltiptext"><span class="definition-list">Enjoyment you love more than God.</span></span></span> or your money.<sup class="ref"><a href="#ref-26">[26]</a></sup></span> <span id="cite-27" class="cite-anchor">Yet serving your <span class="tooltip">neighbor<span class="tooltiptext"><span class="definition-list">Any person God puts near you, at home, at work or in need.</span></span></span> in love is part of serving the LORD, because the LORD Himself commands that love.<sup class="ref"><a href="#ref-27">[27]</a></sup></span> <span id="cite-28" class="cite-anchor">The LORD also commands you to <span class="tooltip">rejoice<span class="tooltiptext"><span class="definition-list">To be glad in God by thanking Him as the Giver of every good you have, instead of trusting in the good as your own.</span></span></span>, as David does in <span class="tooltip">Psalm 18<span class="tooltiptext"><span class="definition-list">A song David addressed to the LORD on the day the LORD rescued him from his enemies.</span></span></span> when David praises the LORD alone as his strength and his deliverer.<sup class="ref"><a href="#ref-28">[28]</a></sup></span> <span id="cite-29" class="cite-anchor">Therefore, when your paycheck comes in or someone praises your work, rejoice by thanking God in a short prayer for the pay or the praise as His gift.<sup class="ref"><a href="#ref-29">[29]</a></sup></span>
+</p>
+
+<p>
+The LORD joins <span class="tooltip">trembling<span class="tooltiptext"><span class="definition-list">Deep awe before the holy God.</span></span></span> to the rejoicing He commands. <span id="cite-30" class="cite-anchor">For when God's people have plenty, they can forget the LORD their God by not keeping His commandments.<sup class="ref"><a href="#ref-30">[30]</a></sup></span> <span id="cite-31" class="cite-anchor">On a day of rejoicing, trembling before God therefore keeps you checking what you do that day against His commandments.<sup class="ref"><a href="#ref-31">[31]</a></sup></span> <span id="cite-32" class="cite-anchor">At the end of a holiday, a family celebration or another day of rejoicing, consider your <span class="tooltip">station<span class="tooltiptext"><span class="definition-list">Your place in life, such as worker, spouse, parent or child, as the Small Catechism uses the word.</span></span></span> according to the <span class="tooltip">Ten Commandments<span class="tooltiptext"><span class="definition-list">The commands God gave Israel at Mount Sinai, which Luther explains in the Small Catechism.</span></span></span> and confess to God the sins you find.<sup class="ref"><a href="#ref-32">[32]</a></sup></span>
+</p>
+
+<p>
+<span id="cite-33" class="cite-anchor">In everything that is not <span class="tooltip">sin<span class="tooltiptext"><span class="definition-list">Here, anything God's commandments forbid.</span></span></span>,<sup class="ref"><a href="#ref-33">[33]</a></sup></span> <span id="cite-34" class="cite-anchor">a Christian worker who obeys his <span class="tooltip">employer<span class="tooltiptext"><span class="definition-list">The person or company you are hired to work for, including the supervisor who assigns your tasks.</span></span></span> with fear and trembling serves the LORD with fear.<sup class="ref"><a href="#ref-34">[34]</a></sup></span> <span id="cite-35" class="cite-anchor">Through the apostle <span class="tooltip">Paul<span class="tooltiptext"><span class="definition-list">An apostle of Jesus who wrote many of the New Testament letters, including Ephesians.</span></span></span>, the Lord Jesus commands servants to obey their earthly <span class="tooltip">masters<span class="tooltiptext"><span class="definition-list">Here, the people a servant works under; Paul's word includes a slave's owner.</span></span></span> with fear and trembling,<sup class="ref"><a href="#ref-35">[35]</a></sup></span> <span id="cite-36" class="cite-anchor">and that command of the Lord reaches anyone hired to work for an employer.<sup class="ref"><a href="#ref-36">[36]</a></sup></span> When your supervisor gives you a task, do the task as your supervisor asks, with <span class="tooltip">good will<span class="tooltiptext"><span class="definition-list">A willing heart that wants the work done well.</span></span></span> and in fear and trembling before the LORD.
+</p>
+
+<p>
+<span id="cite-37" class="cite-anchor">Nobody except Jesus has ever served the LORD with perfect fear or rejoiced with perfect trembling.<sup class="ref"><a href="#ref-37">[37]</a></sup></span> <span id="cite-38" class="cite-anchor">Yet <span class="tooltip">for Christ's sake<span class="tooltiptext"><span class="definition-list">Because of what Christ has done for you.</span></span></span> God forgives your failures to serve the LORD, and through <span class="tooltip">faith<span class="tooltiptext"><span class="definition-list">Trust in Christ and His promise of forgiveness.</span></span></span> God receives you into His <span class="tooltip">favor<span class="tooltiptext"><span class="definition-list">God's grace and good will toward you.</span></span></span>.<sup class="ref"><a href="#ref-38">[38]</a></sup></span> <span id="cite-39" class="cite-anchor">Jesus, the King the LORD set on <span class="tooltip">Zion<span class="tooltiptext"><span class="definition-list">The holy hill in Jerusalem where the LORD set His King.</span></span></span>, gave His life as a <span class="tooltip">ransom<span class="tooltiptext"><span class="definition-list">A price paid to set captives free.</span></span></span> for you; He came to serve you.<sup class="ref"><a href="#ref-39">[39]</a></sup></span>
+</p>
+
+<p>
+  <span class="selah-marker">
+    <em>SELAH</em>
+  </span>
+</p>
+</details>
+<details class="study-section">
+<summary>Prayer</summary>
+
+<p>
+<span id="cite-40" class="cite-anchor">Father, You command the kings and rulers of the earth, and me with them, to serve You with <span class="tooltip">fear<span class="tooltiptext"><span class="definition-list">To honor You with awe and to trust You.</span></span></span> and to <span class="tooltip">rejoice with trembling<span class="tooltiptext"><span class="definition-list">To rejoice in You while living in deep awe before You, the holy God.</span></span></span>.<sup class="ref"><a href="#ref-40">[40]</a></sup></span> <span id="cite-41" class="cite-anchor">Yet on hard days I have not served You with fear, because I feared what a person could do to me more than I feared You.<sup class="ref"><a href="#ref-41">[41]</a></sup></span> <span id="cite-42" class="cite-anchor">Out of fear of people I have done what You forbid and failed to do what You command.<sup class="ref"><a href="#ref-42">[42]</a></sup></span> <span id="cite-43" class="cite-anchor">And on good days I have rejoiced without trembling, because I trusted what I have instead of trusting You.<sup class="ref"><a href="#ref-43">[43]</a></sup></span> <span id="cite-44" class="cite-anchor">But Jesus, Your Son, <span class="tooltip">delighted in the fear of You<span class="tooltiptext"><span class="definition-list">Found His joy in honoring You with awe and trusting You.</span></span></span>, the fear I so often lack.<sup class="ref"><a href="#ref-44">[44]</a></sup></span> <span id="cite-45" class="cite-anchor">Jesus died for my sins, and by His death He <span class="tooltip">delivered<span class="tooltiptext"><span class="definition-list">Set free.</span></span></span> me from slavery to the fear of death.<sup class="ref"><a href="#ref-45">[45]</a></sup></span> <span id="cite-46" class="cite-anchor">Forgive me <span class="tooltip">for Jesus' sake<span class="tooltiptext"><span class="definition-list">Because of what Jesus has done for me.</span></span></span>.<sup class="ref"><a href="#ref-46">[46]</a></sup></span> <span id="cite-47" class="cite-anchor">Jesus tells me not to fear people, who can kill my body but cannot kill my soul, but to fear You.<sup class="ref"><a href="#ref-47">[47]</a></sup></span> <span id="cite-48" class="cite-anchor">Therefore, by Your Holy Spirit, keep me from sin, and keep me fearing, loving and trusting You above all else.<sup class="ref"><a href="#ref-48">[48]</a></sup></span> <span id="cite-49" class="cite-anchor">I <span class="tooltip">commend<span class="tooltiptext"><span class="definition-list">Hand over to You, trusting You to keep me.</span></span></span> myself, body and soul, into Your hands.<sup class="ref"><a href="#ref-49">[49]</a></sup></span> <span id="cite-50" class="cite-anchor">Because Jesus has delivered me from slavery to the fear of death, I <span class="tooltip">serve<span class="tooltiptext"><span class="definition-list">Obey and honor You in my daily life.</span></span></span> You and rejoice in You.<sup class="ref"><a href="#ref-50">[50]</a></sup></span>
+</p>
+
+<p>
+  <span class="selah-marker">
+    <em>AMEN</em>
+  </span>
+</p>
+</details>
+<details class="study-section">
+<summary>References</summary>
+<div class="ref-list">
+  <ol>
+    <li id="ref-1"><a href="#cite-1" class="ref-back">&#8617;</a> Psalm 2:10-11 (ESV): "Now therefore, O kings, be wise; be warned, O rulers of the earth. Serve the LORD with fear, and rejoice with trembling." For the LORD speaking these commands through the psalmist, see the Psalm 2:10 Insight.</li>
+    <li id="ref-2"><a href="#cite-2" class="ref-back">&#8617;</a> Psalm 2:2 (ESV): "The kings of the earth set themselves, and the rulers take counsel together, against the LORD and against his Anointed, saying,"</li>
+    <li id="ref-3"><a href="#cite-3" class="ref-back">&#8617;</a> Psalm 2:4-5 (ESV): "He who sits in the heavens laughs; the Lord holds them in derision. Then he will speak to them in his wrath, and terrify them in his fury ..."</li>
+    <li id="ref-4"><a href="#cite-4" class="ref-back">&#8617;</a> "Rejoice" in Psalm 2:11 translates the Hebrew gil (Strong's H1523; Brown-Driver-Briggs Hebrew lexicon, gil, sense 1, "rejoice"), which occurs only here in Psalm 2. "Laughs" in Psalm 2:4 translates a different Hebrew word, sachaq (Strong's H7832), and "Blessed" in Psalm 2:12 translates another, 'ashre (Strong's H835).</li>
+    <li id="ref-5"><a href="#cite-5" class="ref-back">&#8617;</a> The Lutheran Study Bible, word note on "fear" at Psalm 2:11: "Hbr yare', as in "fear the Lord" and "fear God"--common expressions in the Psalms. They mean to "trust in the Lord."" The Small Catechism names fear beside trust (First Commandment, quoted at note 16). Apology of the Augsburg Confession XII 38 (Triglot): "And thus filial fear can be clearly defined as such anxiety as has been connected with faith, i.e., where faith consoles and sustains the anxious heart. It is servile fear when faith does not sustain the anxious heart."</li>
+    <li id="ref-6"><a href="#cite-6" class="ref-back">&#8617;</a> Augsburg Confession II 1 (Triglot): "Also they teach that since the fall of Adam all men begotten in the natural way are born with sin, that is, without the fear of God, without trust in God, and with concupiscence; and that this disease, or vice of origin, is truly sin, even now condemning and bringing eternal death upon those not born again through Baptism and the Holy Ghost." See also Psalm 36:1 (ESV): "Transgression speaks to the wicked deep in his heart; there is no fear of God before his eyes." Luther, Operationes in Psalmos, on Psalm 2:11 (trans. Cole, vol. 1, p. 98): "First, a serving in security and a rejoicing in the Lord without fear: these are peculiar to hypocrites, who are secure, who please themselves, and who appear to themselves to be not unuseful servants and to have great merit on their side."</li>
+    <li id="ref-7"><a href="#cite-7" class="ref-back">&#8617;</a> The Lutheran Study Bible, note on Psalm 2:11: "fear . . . rejoice with trembling. God's mercy and protection cause His subjects to rejoice. At the same time, His righteousness shakes the disobedient." That the LORD in His righteousness makes the disobedient tremble is the study's plain wording of the note's "His righteousness shakes the disobedient."</li>
+    <li id="ref-8"><a href="#cite-8" class="ref-back">&#8617;</a> Deuteronomy 17:19-20 (ESV), of Israel's king and his copy of the law: "And it shall be with him, and he shall read in it all the days of his life, that he may learn to fear the LORD his God by keeping all the words of this law and these statutes, and doing them, that his heart may not be lifted up above his brothers, and that he may not turn aside from the commandment, either to the right hand or to the left, so that he may continue long in his kingdom, he and his children, in Israel."</li>
+    <li id="ref-9"><a href="#cite-9" class="ref-back">&#8617;</a> 2 Chronicles 26:5 (ESV): "He set himself to seek God in the days of Zechariah, who instructed him in the fear of God, and as long as he sought the LORD, God made him prosper."</li>
+    <li id="ref-10"><a href="#cite-10" class="ref-back">&#8617;</a> 2 Chronicles 26:16 (ESV): "But when he was strong, he grew proud, to his destruction. For he was unfaithful to the LORD his God and entered the temple of the LORD to burn incense on the altar of incense." The Hebrew says literally that Uzziah's heart was lifted up (gavah libbo); Deuteronomy 17:20 uses a different verb (rum levavo); the two passages describe the same pride in meaning, not in the same words. For the LORD's judgment on Uzziah (leprosy to the day of his death), see 2 Chronicles 26:17-21.</li>
+    <li id="ref-11"><a href="#cite-11" class="ref-back">&#8617;</a> The study's conclusion from Psalm 2:11, Deuteronomy 17:19-20 and 2 Chronicles 26:5, 16.</li>
+    <li id="ref-12"><a href="#cite-12" class="ref-back">&#8617;</a> Isaiah 11:1-3 (ESV): "There shall come forth a shoot from the stump of Jesse, and a branch from his roots shall bear fruit. And the Spirit of the LORD shall rest upon him, the Spirit of wisdom and understanding, the Spirit of counsel and might, the Spirit of knowledge and the fear of the LORD. And his delight shall be in the fear of the LORD." (Isaiah 11:3 is the source of "this King would delight in the fear of the LORD.") In Isaiah 11:2-3, "fear" translates the same Hebrew noun (yir'ah) as "fear" in Psalm 2:11.</li>
+    <li id="ref-13"><a href="#cite-13" class="ref-back">&#8617;</a> See [12] above.</li>
+    <li id="ref-14"><a href="#cite-14" class="ref-back">&#8617;</a> Romans 15:12 (ESV): "And again Isaiah says, "The root of Jesse will come, even he who arises to rule the Gentiles; in him will the Gentiles hope."" Paul quotes Isaiah 11:10; the one he speaks of is Christ (Romans 15:8: "For I tell you that Christ became a servant to the circumcised to show God's truthfulness, in order to confirm the promises given to the patriarchs,"). That Christ is the King who keeps the fear of the LORD commanded in Psalm 2:11 is the study's conclusion from Isaiah 11:1-3 and Romans 15:12. Paul's "root of Jesse" is Isaiah's name for the same descendant (Isaiah 11:1, 10).</li>
+    <li id="ref-15"><a href="#cite-15" class="ref-back">&#8617;</a> See [14] above.</li>
+    <li id="ref-16"><a href="#cite-16" class="ref-back">&#8617;</a> Formula of Concord, Solid Declaration III 15: Christ "in our stead was voluntarily made under the Law, and fulfilled it by this obedience." Small Catechism, First Commandment: "We should fear, love, and trust in God above all things." That Christ's keeping of the Law includes the fear of the LORD commanded in Psalm 2:11 is the study's conclusion from the sources above. God counts Christ's obedience to you through faith (Formula of Concord, Solid Declaration III 15, above). Romans 5:19 (ESV): "For as by the one man's disobedience the many were made sinners, so by the one man's obedience the many will be made righteous."</li>
+    <li id="ref-17"><a href="#cite-17" class="ref-back">&#8617;</a> Romans 5:10 (ESV): "For if while we were enemies we were reconciled to God by the death of his Son, much more, now that we are reconciled, shall we be saved by his life."</li>
+    <li id="ref-18"><a href="#cite-18" class="ref-back">&#8617;</a> The Lutheran Study Bible, note on Psalm 2:11: "God's mercy and protection cause His subjects to rejoice." See also Philippians 4:4 (ESV): "Rejoice in the Lord always; again I will say, rejoice."</li>
+    <li id="ref-19"><a href="#cite-19" class="ref-back">&#8617;</a> The study's conclusion from The Lutheran Study Bible's note on Psalm 2:11 (note 18) and Romans 5:10 (note 17). On the kings and rulers setting themselves against the LORD and His Anointed, see Psalm 2:2. John 8:56 (ESV): "Your father Abraham rejoiced that he would see my day. He saw it and was glad." Hebrews 11:13 (ESV): "These all died in faith, not having received the things promised, but having seen them and greeted them from afar, and having acknowledged that they were strangers and exiles on the earth."</li>
+    <li id="ref-20"><a href="#cite-20" class="ref-back">&#8617;</a> See [19] above.</li>
+    <li id="ref-21"><a href="#cite-21" class="ref-back">&#8617;</a> See [19] above.</li>
+    <li id="ref-22"><a href="#cite-22" class="ref-back">&#8617;</a> The Lutheran Study Bible, note on Philippians 2:12: "with fear and trembling. The congregation cannot boast about its accomplishments, least of all their salvation. Paul commanded that fear and trembling accompany the lives of believers to keep our rebellious, sinful human nature (Rm 5:6-10) subdued in the service of God and neighbor." Luther (Cole, vol. 1, p. 98) describes the righteous as brought "to despair of themselves and of all their own works," yet resting in the righteousness "in which they rejoice in the mercy of God." See also Hebrews 12:28 (ESV): "Therefore let us be grateful for receiving a kingdom that cannot be shaken, and thus let us offer to God acceptable worship, with reverence and awe," and The Lutheran Study Bible's note there: "God's presence calls for serious hearing, genuine repentance, and extraordinary joy. Cf Ps 2:12." Formula of Concord, Epitome VI 4: believers are "in a constant struggle against the flesh, that is, against the corrupt nature and disposition which cleaves to us unto death," and the old Adam is "subdued against his will, not only by the admonition and threatening of the Law, but also by punishments and blows."</li>
+    <li id="ref-23"><a href="#cite-23" class="ref-back">&#8617;</a> See [22] above.</li>
+    <li id="ref-24"><a href="#cite-24" class="ref-back">&#8617;</a> Philippians 2:13 (ESV): "for it is God who works in you, both to will and to work for his good pleasure." Formula of Concord, Solid Declaration II 39: "the Holy Ghost, as Paul himself speaks concerning this, works such willing and doing, Phil. 2:13." That this includes serving the LORD with fear and rejoicing with trembling is the study's application to Psalm 2:11.</li>
+    <li id="ref-25"><a href="#cite-25" class="ref-back">&#8617;</a> Psalm 2:10-11 (ESV): "Now therefore, O kings, be wise; be warned, O rulers of the earth. Serve the LORD with fear, and rejoice with trembling." That the command reaches every reader is the study's application.</li>
+    <li id="ref-26"><a href="#cite-26" class="ref-back">&#8617;</a> Matthew 6:24 (ESV): "No one can serve two masters, for either he will hate the one and love the other, or he will be devoted to the one and despise the other. You cannot serve God and money." 2 Timothy 3:2, 4 (ESV): "For people will be lovers of self, lovers of money ... lovers of pleasure rather than lovers of God." Naming self and pleasure as masters is the study's own application. Luther agrees, on Psalm 2:11 (Operationes in Psalmos, 1519-21, trans. Henry Cole, Luther's Commentary on the First Twenty-Two Psalms, vol. 1, p. 99): "he does not say serve yourself, nor your own belly, nor your gold ... for all these things are a kind of idolatry."</li>
+    <li id="ref-27"><a href="#cite-27" class="ref-back">&#8617;</a> Leviticus 19:18 (ESV): "you shall love your neighbor as yourself: I am the LORD." Galatians 5:13 (ESV): "through love serve one another." That serving your neighbor in love is part of serving the LORD is the study's own conclusion from these verses.</li>
+    <li id="ref-28"><a href="#cite-28" class="ref-back">&#8617;</a> Psalm 18:1-3 (ESV): "I love you, O LORD, my strength. The LORD is my rock and my fortress and my deliverer, my God, my rock, in whom I take refuge, my shield, and the horn of my salvation, my stronghold. I call upon the LORD, who is worthy to be praised, and I am saved from my enemies." Psalm 18:31 (ESV): "For who is God, but the LORD? And who is a rock, except our God?" Psalm 18:46 (ESV): "The LORD lives, and blessed be my rock, and exalted be the God of my salvation". The superscription says David addressed the song to the LORD "on the day when the LORD delivered him from the hand of all his enemies, and from the hand of Saul." Psalm 18 does not use the word "rejoice"; reading David's praise of the LORD as the rejoicing this psalm commands is the study's own.</li>
+    <li id="ref-29"><a href="#cite-29" class="ref-back">&#8617;</a> James 1:17 (ESV): "Every good gift and every perfect gift is from above, coming down from the Father of lights". 1 Corinthians 4:7 (ESV): "What do you have that you did not receive? If then you received it, why do you boast as if you did not receive it?" That rejoicing as the LORD commands means thanking God as the Giver is the study's own conclusion from these verses. Luther agrees, following his Latin Bible's "rejoice in him" (Cole, vol. 1, p. 99): "Therefore rejoice 'in him,' not in yourselves ... but ascribest every thing unto God, and praisest, blessest, and lovest him in all things." A paycheck and praise for your work are examples of gifts received; the practice is the study's own.</li>
+    <li id="ref-30"><a href="#cite-30" class="ref-back">&#8617;</a> Deuteronomy 8:11-13 (ESV): "Take care lest you forget the LORD your God by not keeping his commandments and his rules and his statutes, which I command you today, lest, when you have eaten and are full and have built good houses and live in them, and when your herds and flocks multiply and your silver and gold is multiplied and all that you have is multiplied," and 8:14: "you forget the LORD your God". Moses spoke these words to Israel before they entered the land.</li>
+    <li id="ref-31"><a href="#cite-31" class="ref-back">&#8617;</a> That trembling before God on a day of rejoicing keeps you checking what you do that day against His commandments is the study's own conclusion from Deuteronomy 8:11-14 and this psalm. Luther agrees, on Psalm 2:11 (Cole, vol. 1, p. 99): "Though, indeed, the trembling before God is more in peril in prosperity than the fear of God is in adversity. Because, in prosperity we rejoice in security, for it is difficult to fear, much more to tremble, when everything goes as we wish."</li>
+    <li id="ref-32"><a href="#cite-32" class="ref-back">&#8617;</a> Small Catechism, Confession: "Here consider your station according to the Ten Commandments, whether you are a father, mother, son, daughter, master, mistress, a man-servant or maid-servant; whether you have been disobedient, unfaithful, slothful; whether you have grieved any one by words or deeds; whether you have stolen, neglected, or wasted aught, or done other injury." Luther places this self-examination before private confession to the pastor (the confessor), whose absolution the penitent receives "as from God Himself"; using the same examination to confess to God in prayer at the end of a day of rejoicing is the study's own application. A holiday and a family celebration are examples, as are the worker, spouse, parent and child in the tooltip on "station".</li>
+    <li id="ref-33"><a href="#cite-33" class="ref-back">&#8617;</a> Acts 5:29 (ESV): "But Peter and the apostles answered, 'We must obey God rather than men.'" Augsburg Confession XVI 6-7: "Therefore, Christians are necessarily bound to obey their own magistrates and laws save only when commanded to sin; for then they ought to obey God rather than men. Acts 5:29." Augsburg Confession XVI speaks of civil rulers and laws; applying the same limit to an employer is the study's own application.</li>
+    <li id="ref-34"><a href="#cite-34" class="ref-back">&#8617;</a> That a Christian worker who obeys his employer with fear and trembling, in everything that is not sin, serves the LORD with fear is the study's own conclusion from Ephesians 6:5-7 ("as to the Lord") and the note in [35], and the Table of Duties in [36]. Paul does not cite this psalm; setting Paul's "fear and trembling" beside this psalm is the study's own. The supervisor's task in the practice is an example; the practice is the study's own.</li>
+    <li id="ref-35"><a href="#cite-35" class="ref-back">&#8617;</a> Ephesians 6:5-7 (ESV): "Bondservants, obey your earthly masters with fear and trembling, with a sincere heart, as you would Christ, not by the way of eye-service, as people-pleasers, but as bondservants of Christ, doing the will of God from the heart, rendering service with a good will as to the Lord and not to man," Paul writes to the bondservants (people bound to serve a master; the word includes slaves) of his day. The Lutheran Study Bible, note on Ephesians 6:5: "Slaves. The same word is translated servants in v 6. masters. Gk kyrios, lord. Paul uses this wordplay to teach them to honor the Lord through their master." Paul calls the earthly masters "lord" (kyrios), the same word he uses for Jesus; in Ephesians 6:7, "as to the Lord" translates the same Greek word.</li>
+    <li id="ref-36"><a href="#cite-36" class="ref-back">&#8617;</a> Small Catechism, Table of Duties, "For Male and Female Servants, Hired Men, and Laborers": "Servants, be obedient to them that are your masters according to the flesh, with fear and trembling, in singleness of your heart, as unto Christ; not with eye-service, as men-pleasers, but as the servants of Christ, doing the will of God from the heart; with good will doing service as to the Lord, and not to men ... Eph. 6:5ff; Col. 3:22." That the command reaches anyone hired to work for an employer is the study's application of the Table of Duties' "Hired Men, and Laborers"; the study does not make an employee a slave.</li>
+    <li id="ref-37"><a href="#cite-37" class="ref-back">&#8617;</a> Ecclesiastes 7:20 (ESV): "Surely there is not a righteous man on earth who does good and never sins." 1 John 1:8 (ESV): "If we say we have no sin, we deceive ourselves, and the truth is not in us." Hebrews 4:15 (ESV): "For we do not have a high priest who is unable to sympathize with our weaknesses, but one who in every respect has been tempted as we are, yet without sin."</li>
+    <li id="ref-38"><a href="#cite-38" class="ref-back">&#8617;</a> Augsburg Confession IV 1-2: "Also they teach that men cannot be justified before God by their own strength, merits, or works, but are freely justified for Christ's sake, through faith, when they believe that they are received into favor, and that their sins are forgiven for Christ's sake, who, by His death, has made satisfaction for our sins."</li>
+    <li id="ref-39"><a href="#cite-39" class="ref-back">&#8617;</a> Mark 10:45 (ESV): "For even the Son of Man came not to be served but to serve, and to give his life as a ransom for many." Psalm 2:6 (ESV): "As for me, I have set my King on Zion, my holy hill." For Jesus as the King the LORD set on Zion, see this card's Fulfillment. "A ransom for you" and "to serve you" apply Jesus' "for many" to the reader.</li>
+    <li id="ref-40"><a href="#cite-40" class="ref-back">&#8617;</a> Psalm 2:10-11 (ESV): "Now therefore, O kings, be wise; be warned, O rulers of the earth. Serve the LORD with fear, and rejoice with trembling." On "fear": The Lutheran Study Bible, word note on "fear" at Psalm 2:11: "... They mean to "trust in the Lord."" Small Catechism, First Commandment: "We should fear, love, and trust in God above all things." Apology of the Augsburg Confession XII 38: "And thus filial fear can be clearly defined as such anxiety as has been connected with faith, i.e., where faith consoles and sustains the anxious heart." That the command to the kings reaches the person praying is the study's own application (see the Lessons above).</li>
+    <li id="ref-41"><a href="#cite-41" class="ref-back">&#8617;</a> Matthew 10:28 (ESV; see [47]) teaches the fear of God over the fear of people. Reading the command to serve with fear as tested on hard days follows Luther on Psalm 2:11 (see [42]); the prayer confesses the acts and the misplaced fear, not the feeling of being afraid.</li>
+    <li id="ref-42"><a href="#cite-42" class="ref-back">&#8617;</a> Luther, Operationes in Psalmos on Psalm 2:11, trans. Henry Cole, Luther's Commentary on the First Twenty-Two Psalms, vol. 1, p. 99, agreeing: "in adversity it is a hard matter not to faint, not to complain, not to become impatient, and, from the fear of evil, not to do things, and to leave them undone, contrary to the commands of God; and thus by the fear of God, to overcome the fear of the creature".</li>
+    <li id="ref-43"><a href="#cite-43" class="ref-back">&#8617;</a> Large Catechism, First Commandment 6: "Lo, such a man also has a god, Mammon by name, i.e., money and possessions, on which he sets all his heart, and which is also the most common idol on earth." 7: "He who has money and possessions feels secure, and is joyful and undismayed as though he were sitting in the midst of Paradise." Reading the command to rejoice with trembling as tested on good days follows Luther on Psalm 2:11 (trans. Cole, vol. 1, p. 99; quoted in the Lessons above, [31]); that the failure on such days is trusting what one has instead of God is drawn from these words of the Large Catechism.</li>
+    <li id="ref-44"><a href="#cite-44" class="ref-back">&#8617;</a> Isaiah 11:3 (ESV): "And his delight shall be in the fear of the LORD." Isaiah foretold this of the King from David's family, and Romans 15:12 identifies the root of Jesse, of whom Isaiah 11 speaks, as Christ (see the Fulfillment above). Jesus' delight in the fear of the LORD is named here as the fear the person praying so often lacks; the ground of forgiveness is His death ([45], [46]).</li>
+    <li id="ref-45"><a href="#cite-45" class="ref-back">&#8617;</a> Augsburg Confession IV 2: Christ, "who, by His death, has made satisfaction for our sins." Hebrews 2:14-15 (ESV): "Since therefore the children share in flesh and blood, he himself likewise partook of the same things, that through death he might destroy the one who has the power of death, that is, the devil, and deliver all those who through fear of death were subject to lifelong slavery." That the fear of what a person can do (Matthew 10:28: "those who kill the body") is answered by this deliverance from the fear of death is the study's own application; it concerns the fear of people only.</li>
+    <li id="ref-46"><a href="#cite-46" class="ref-back">&#8617;</a> Augsburg Confession IV 1-2: "... freely justified for Christ's sake, through faith, when they believe that they are received into favor, and that their sins are forgiven for Christ's sake, who, by His death, has made satisfaction for our sins."</li>
+    <li id="ref-47"><a href="#cite-47" class="ref-back">&#8617;</a> Matthew 10:28 (ESV): "And do not fear those who kill the body but cannot kill the soul. Rather fear him who can destroy both soul and body in hell."</li>
+    <li id="ref-48"><a href="#cite-48" class="ref-back">&#8617;</a> Small Catechism, Daily Prayers, Morning Prayer: "keep me this day also from sin and all evil, that all my doings and life may please Thee." Small Catechism, First Commandment: "We should fear, love, and trust in God above all things."</li>
+    <li id="ref-49"><a href="#cite-49" class="ref-back">&#8617;</a> Small Catechism, Daily Prayers, Morning Prayer: "For into Thy hands I commend myself, my body and soul, and all things." That commending oneself into God's hands is the trust that answers the fear of what a person can do is the study's own application.</li>
+    <li id="ref-50"><a href="#cite-50" class="ref-back">&#8617;</a> Hebrews 2:15 (ESV; see [45]): "and deliver all those who through fear of death were subject to lifelong slavery." The Lutheran Study Bible, note on Psalm 2:11: "God's mercy and protection cause His subjects to rejoice." Philippians 4:4 (ESV): "Rejoice in the Lord always; again I will say, rejoice." That this deliverance frees the person praying to serve and rejoice in God is the study's own application.</li>
+  </ol>
+</div>
+</details>
+`
+    },
 
 	/* --- PSALM 3 --- */
 { label: "Psalm 3:1",
