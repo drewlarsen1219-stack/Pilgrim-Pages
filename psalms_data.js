@@ -4519,7 +4519,7 @@ Yet God rescues rebels from the rod of iron through Jesus. <span id="cite-17" cl
 <summary>Lessons</summary>
 
 <p>
-<span id="cite-20" class="cite-anchor">In <span class="tooltip">John's vision<span class="tooltiptext"><span class="definition-list">The vision the apostle John wrote down in Revelation 19.</span></span></span>, Jesus is the rider called the <span class="tooltip">Word of God<span class="tooltiptext"><span class="definition-list">A name for Jesus (John 1:1, 14).</span></span></span>, and He will rule the nations with the rod of iron from Psalm 2:9.<sup class="ref"><a href="#ref-20">[20]</a></sup></span> <span id="cite-21" class="cite-anchor">In that vision, the rod of iron pictures Christ the King as the final judge, who condemns everyone who does not <span class="tooltip">believe<span class="tooltiptext"><span class="definition-list">To believe in God's Son is to trust Jesus as your Savior and to rely on Him to be saved and to have eternal life (John 3:16-18).</span></span></span> in God's Son.<sup class="ref"><a href="#ref-21">[21]</a></sup></span> <span id="cite-22" class="cite-anchor">Luther reads the rod of iron as <span class="tooltip">Christ's Word<span class="tooltiptext"><span class="definition-list">Here, everything Christ says to you in Scripture: His Law, which shows you your sin, and His Gospel, through which God forgives your sin. The Holy Spirit speaks and works through this Word (Formula of Concord, Solid Declaration V.3-4, V.11).</span></span></span>, the <span class="tooltip">scepter<span class="tooltiptext"><span class="definition-list">A king's rod or staff, held as the sign of his royal rule.</span></span></span> by which Christ rules His kingdom without force of weapons.<sup class="ref"><a href="#ref-22">[22]</a></sup></span> <span id="cite-23" class="cite-anchor">Christ's Word is at work now, not only at the final judgment: by His Word, Christ the King <span class="tooltip">breaks the proud<span class="tooltiptext"><span class="definition-list">Luther's picture, taken from the rod of iron in Psalm 2:9: through His Word, Christ humbles proud sinners.</span></span></span> when He <span class="tooltip">terrifies<span class="tooltiptext"><span class="definition-list">Here, Christ shows sinners their sin and God's judgment on that sin, and they become afraid, as the crowd who heard Peter preach at Pentecost was "cut to the heart" (Acts 2:37).</span></span></span> and humbles them.<sup class="ref"><a href="#ref-23">[23]</a></sup></span> When God <span class="tooltip">rebukes<span class="tooltiptext"><span class="definition-list">Here, God names your sin plainly in His Word and tells you that the sin is wrong in His sight.</span></span></span> you in the Bible, Christ the King is humbling your pride with His rod. <span id="cite-24" class="cite-anchor">Through God's words of rebuke, the Holy Spirit shows you your sin and brings you to true sorrow over that sin, a sorrow you do not produce yourself.<sup class="ref"><a href="#ref-24">[24]</a></sup></span> <span id="cite-25" class="cite-anchor">Take God's rebuke exactly as written, without softening His words, because the Holy Spirit works through those very words. Ask God to create a <span class="tooltip">clean heart<span class="tooltiptext"><span class="definition-list">Here, a heart that God makes new: He forgives its sin and turns that heart to love what is right. David asks God for such a heart in Psalm 51, his prayer of repentance.</span></span></span> in you.<sup class="ref"><a href="#ref-25">[25]</a></sup></span>
+<span id="cite-20" class="cite-anchor">In <span class="tooltip">John's vision<span class="tooltiptext"><span class="definition-list">The vision the apostle John wrote down in Revelation 19.</span></span></span>, Jesus is the rider called the <span class="tooltip">Word of God<span class="tooltiptext"><span class="definition-list">A name for Jesus (John 1:1, 14).</span></span></span>, and He will rule the nations with the rod of iron from this psalm.<sup class="ref"><a href="#ref-20">[20]</a></sup></span> <span id="cite-21" class="cite-anchor">In that vision, the rod of iron pictures Christ the King as the final judge, who condemns everyone who does not <span class="tooltip">believe<span class="tooltiptext"><span class="definition-list">To believe in God's Son is to trust Jesus as your Savior and to rely on Him to be saved and to have eternal life (John 3:16-18).</span></span></span> in God's Son.<sup class="ref"><a href="#ref-21">[21]</a></sup></span> <span id="cite-22" class="cite-anchor">Luther reads the rod of iron as <span class="tooltip">Christ's Word<span class="tooltiptext"><span class="definition-list">Here, everything Christ says to you in Scripture: His Law, which shows you your sin, and His Gospel, through which God forgives your sin. The Holy Spirit speaks and works through this Word (Formula of Concord, Solid Declaration V.3-4, V.11).</span></span></span>, the <span class="tooltip">scepter<span class="tooltiptext"><span class="definition-list">A king's rod or staff, held as the sign of his royal rule.</span></span></span> by which Christ rules His kingdom without force of weapons.<sup class="ref"><a href="#ref-22">[22]</a></sup></span> <span id="cite-23" class="cite-anchor">Christ's Word is at work now, not only at the final judgment: by His Word, Christ the King <span class="tooltip">breaks the proud<span class="tooltiptext"><span class="definition-list">Luther's picture, taken from the rod of iron in Psalm 2:9: through His Word, Christ humbles proud sinners.</span></span></span> when He <span class="tooltip">terrifies<span class="tooltiptext"><span class="definition-list">Here, Christ shows sinners their sin and God's judgment on that sin, and they become afraid, as the crowd who heard Peter preach at Pentecost was "cut to the heart" (Acts 2:37).</span></span></span> and humbles them.<sup class="ref"><a href="#ref-23">[23]</a></sup></span> When God <span class="tooltip">rebukes<span class="tooltiptext"><span class="definition-list">Here, God names your sin plainly in His Word and tells you that the sin is wrong in His sight.</span></span></span> you in the Bible, Christ the King is humbling your pride with His rod. <span id="cite-24" class="cite-anchor">Through God's words of rebuke, the Holy Spirit shows you your sin and brings you to true sorrow over that sin, a sorrow you do not produce yourself.<sup class="ref"><a href="#ref-24">[24]</a></sup></span> <span id="cite-25" class="cite-anchor">Take God's rebuke exactly as written, without softening His words, because the Holy Spirit works through those very words.<sup class="ref"><a href="#ref-25">[25]</a></sup></span>
 </p>
 
 <p>
@@ -4573,10 +4573,10 @@ Yet God's rebuke of your pride is not the last work He does in you. <span id="ci
     <li id="ref-22"><a href="#cite-22" class="ref-back">&#8617;</a> Martin Luther, <em>Operationes in Psalmos</em> (1519-21), on Psalm 2:9, trans. Henry Cole: "Here again the vain dreams of the flesh are to be removed out of the way that no one might imagine that the kingdom of Christ is either founded or preserved by iron or arms; because it is written, that he delighteth not in chariots, nor in horses, nor in the legs of a man, Ps. 20:7; 147:10. And the apostle saith, 2 Cor. 10:4, 'For the weapons of our warfare are not carnal.'" 2 Corinthians 10:4 (ESV): "For the weapons of our warfare are not of the flesh but have divine power to destroy strongholds." That Luther's reading applies the same rod of iron to the Word's work now, beside the judgment John's vision pictures, is the study's own conclusion. Luther, on Psalm 2:9, trans. Cole: "This 'rod,' therefore, is the sacred, holy Gospel of Christ, for this is the sceptre of his kingdom" (see [27]).</li>
     <li id="ref-23"><a href="#cite-23" class="ref-back">&#8617;</a> Luther, on Psalm 2:9, trans. Cole: "Each of these expressions signifies the humbling of the proud by the Word of God, because, he breaks and dashes in pieces when he terrifies and humbles." Luther cites Acts 2:37 here; Acts 2:37 (ESV): "Now when they heard this they were cut to the heart, and said to Peter and the rest of the apostles, 'Brothers, what shall we do?'"</li>
     <li id="ref-24"><a href="#cite-24" class="ref-back">&#8617;</a> Smalcald Articles III.III.2: "This is the hammer, as Jeremiah 23:29 says: Is not My Word like a hammer that breaketh the rock in pieces? This is not activa contritio or manufactured repentance, but passiva contritio [torture of conscience], true sorrow of heart, suffering and sensation of death." Formula of Concord, Solid Declaration V.11: the Spirit of Christ must "through the office of the Law reprove the world of sin" (see [26]).</li>
-    <li id="ref-25"><a href="#cite-25" class="ref-back">&#8617;</a> Psalm 51:10 (ESV): "Create in me a clean heart, O God, and renew a right spirit within me." Luther charges false teachers who twist the Word with treating Scripture as "a nose of wax" (on Psalm 2:9, trans. Cole): "And as to some men attributing to the scriptures a nose of wax, and saying that it is a reed that is moveable and to be shaken, that all proceeds from the doings of those, who abuse the Holy Word of God to their own vain and unstable opinions and glosses, making the Word of God to suit all, and so to suit no one."</li>
+    <li id="ref-25"><a href="#cite-25" class="ref-back">&#8617;</a> Luther charges false teachers who twist the Word with treating Scripture as "a nose of wax" (on Psalm 2:9, trans. Cole): "And as to some men attributing to the scriptures a nose of wax, and saying that it is a reed that is moveable and to be shaken, that all proceeds from the doings of those, who abuse the Holy Word of God to their own vain and unstable opinions and glosses, making the Word of God to suit all, and so to suit no one."</li>
     <li id="ref-26"><a href="#cite-26" class="ref-back">&#8617;</a> Isaiah 28:21 (ESV): "to do his deed&#8212;strange is his deed! and to work his work&#8212;alien is his work!" Formula of Concord, Solid Declaration V.11: "Therefore the Spirit of Christ must not only comfort, but also through the office of the Law reprove the world of sin, John 16:8, and thus must do in the New Testament, as the prophet says, Is. 28:21, opus alienum, ut faciat opus proprium, that is, He must do the work of another (reprove), in order that He may [afterwards] do His own work, which is to comfort and preach of grace." Luther, on Psalm 2:9 (Cole), cites 1 Samuel 2:6-7 for the same work: "For wherever the carnal man is savingly touched by the Word of God, one thing is felt, and another is wrought, namely, that of 1 Sam. 2:6-7, 'Jehovah killeth and maketh alive; he bringeth down to the grave and bringeth up. He bringeth low, he also lifteth up.'" 1 Samuel 2:6 (ESV): "The LORD kills and brings to life; he brings down to Sheol and raises up."</li>
     <li id="ref-27"><a href="#cite-27" class="ref-back">&#8617;</a> Luther, on Psalm 2:9, trans. Cole: "This 'rod,' therefore, is the sacred, holy Gospel of Christ, for this is the sceptre of his kingdom; as in Ps. 45:6, 'A sceptre of equity is the sceptre of thy kingdom.' And Ps. 110:2, 'Jehovah will send forth the rod of thy strength out of Zion.'" Formula of Concord, Solid Declaration V.3-4: "the term Gospel is not always employed and understood in one and the same sense, but in two ways ... For sometimes it is employed so that there is understood by it the entire doctrine of Christ, our Lord ... and hence comprised in it the explanation of the Law and the proclamation of the favor and grace of God."</li>
-    <li id="ref-28"><a href="#cite-28" class="ref-back">&#8617;</a> Luther, on Psalm 2:9, trans. Cole: "It is called 'of iron.' First, as I said, on account of the flesh, to which the law of Christ is most galling, though to the spirit it is most sweet." Luther's "law of Christ" here is the rod he has just called the Gospel of Christ (see [27]). Luther himself cites Isaiah 28:21 (God's strange work and proper work) and 1 Samuel 2:6 on this verse (see [26]), and says that the word of Christ "appears unto the flesh harder" than iron (Cole). Tying "the spirit" to the right spirit God renews (Psalm 51:10, see [25]), is the study's own conclusion.</li>
+    <li id="ref-28"><a href="#cite-28" class="ref-back">&#8617;</a> Luther, on Psalm 2:9, trans. Cole: "It is called 'of iron.' First, as I said, on account of the flesh, to which the law of Christ is most galling, though to the spirit it is most sweet." Luther's "law of Christ" here is the rod he has just called the Gospel of Christ (see [27]). Luther himself cites Isaiah 28:21 (God's strange work and proper work) and 1 Samuel 2:6 on this verse (see [26]), and says that the word of Christ "appears unto the flesh harder" than iron (Cole). Tying "the spirit" to the right spirit God renews (Psalm 51:10), is the study's own conclusion.</li>
     <li id="ref-29"><a href="#cite-29" class="ref-back">&#8617;</a> Romans 3:24 (ESV): "and are justified by his grace as a gift, through the redemption that is in Christ Jesus." That the same Word of Christ that humbles then comforts with the Gospel is the study's own conclusion from the Formula of Concord at [26] and Luther at [27]-[28].</li>
     <li id="ref-30"><a href="#cite-30" class="ref-back">&#8617;</a> Psalm 2:1-2, 7, 9 (ESV): "Why do the nations rage and the peoples plot in vain? The kings of the earth set themselves, and the rulers take counsel together, against the LORD and against his Anointed ... The LORD said to me, 'You are my Son; today I have begotten you ... You shall break them with a rod of iron and dash them in pieces like a potter's vessel.'"</li>
     <li id="ref-31"><a href="#cite-31" class="ref-back">&#8617;</a> Luther, on Psalm 2:9, trans. Cole: "And what is the rod of the mouth of Christ but the Word of God"; "Each of these expressions signifies the humbling of the proud by the Word of God." See also [22], [23] and [27].</li>
@@ -4752,11 +4752,11 @@ O
 <summary>Lessons</summary>
 
 <p>
-The LORD commands the kings and <span class="tooltip">judges of the earth<span class="tooltiptext"><span class="definition-list">The Hebrew words behind the ESV's "rulers of the earth": men who govern and give judgment over other people.</span></span></span> to <span class="tooltip">be warned<span class="tooltiptext"><span class="definition-list">To let themselves be corrected and taught.</span></span></span>. <span id="cite-24" class="cite-anchor">The LORD warns these leaders first, because the people under them follow them into error.<sup class="ref"><a href="#ref-24">[24]</a></sup></span> <span id="cite-25" class="cite-anchor">Parents, employers and teachers direct other people as kings do, and the people they direct can follow them into error; the LORD's warning to kings therefore reaches every one of those leaders.<sup class="ref"><a href="#ref-25">[25]</a></sup></span> <span id="cite-26" class="cite-anchor">Yet God's warning may reach a leader through one of the people that leader directs, when God teaches that person a truth from <span class="tooltip">His Word<span class="tooltiptext"><span class="definition-list">The Bible, God's written Word.</span></span></span>.<sup class="ref"><a href="#ref-26">[26]</a></sup></span> If someone you direct shows you from God's Word where you went wrong, test that correction by Scripture, even though you have authority over that person. Ask God to give you a heart that accepts His correction.
+The LORD commands the kings and <span class="tooltip">judges of the earth<span class="tooltiptext"><span class="definition-list">The Hebrew words behind the ESV's "rulers of the earth": men who govern and give judgment over other people.</span></span></span> to <span class="tooltip">be warned<span class="tooltiptext"><span class="definition-list">To let themselves be corrected and taught.</span></span></span>. <span id="cite-24" class="cite-anchor">The LORD warns these leaders first, because the people under them follow them into error.<sup class="ref"><a href="#ref-24">[24]</a></sup></span> <span id="cite-25" class="cite-anchor">Parents, employers and teachers direct other people as kings do, and the people they direct can follow them into error; the LORD's warning to kings therefore reaches every one of those leaders.<sup class="ref"><a href="#ref-25">[25]</a></sup></span> <span id="cite-26" class="cite-anchor">Yet God's warning may reach a leader through one of the people that leader directs, when God teaches that person a truth from <span class="tooltip">His Word<span class="tooltiptext"><span class="definition-list">The Bible, God's written Word.</span></span></span>.<sup class="ref"><a href="#ref-26">[26]</a></sup></span> If someone you direct shows you from God's Word where you went wrong, test that correction by Scripture, even though you have authority over that person, and if the correction agrees with Scripture, receive it as God's warning to you.
 </p>
 
 <p>
-<span id="cite-27" class="cite-anchor">In the <span class="tooltip">Lutheran Confessions<span class="tooltiptext"><span class="definition-list">The statements of faith gathered in the Book of Concord, which Confessional Lutheran churches hold as the true teaching of Scripture.</span></span></span>, the Lutheran reformers cite the LORD's command in Psalm 2:10 that kings and rulers be wise and be warned, and they teach that a king who obeys this command should make advancing <span class="tooltip">God's glory<span class="tooltiptext"><span class="definition-list">The honor due to God as people know, trust and praise Him.</span></span></span> his first care.<sup class="ref"><a href="#ref-27">[27]</a></sup></span> <span id="cite-28" class="cite-anchor">In the <span class="tooltip">Large Catechism<span class="tooltiptext"><span class="definition-list">Luther's longer explanation of the chief parts of the Christian faith, one of the Lutheran Confessions.</span></span></span>, <span class="tooltip">Martin Luther<span class="tooltiptext"><span class="definition-list">The teacher of the Reformation (1483-1546), who wrote both the Large and the Small Catechism.</span></span></span> gives everyone who governs others a duty like the king's duty to advance God's glory: most of all, to train the people in their care to <span class="tooltip">honor and praise God<span class="tooltiptext"><span class="definition-list">To know, trust and worship God and to speak well of Him.</span></span></span>, and God will call every one of those leaders to account.<sup class="ref"><a href="#ref-28">[28]</a></sup></span> <span id="cite-29" class="cite-anchor">Luther wrote the <span class="tooltip">Small Catechism<span class="tooltiptext"><span class="definition-list">Luther's short explanation of the chief parts of the Christian faith, in questions and answers.</span></span></span> to help the <span class="tooltip">head of a household<span class="tooltiptext"><span class="definition-list">The person who leads a home and is responsible for the people who live in it.</span></span></span> train that household to honor God, and teaching the Small Catechism is the duty of every head of a household.<sup class="ref"><a href="#ref-29">[29]</a></sup></span> <span id="cite-30" class="cite-anchor">If you lead a household and have never taught the people in your care the Small Catechism, you have left undone a duty God gives you.<sup class="ref"><a href="#ref-30">[30]</a></sup></span> <span id="cite-31" class="cite-anchor">When the people in your care sin, show them their sin from God's Word, because God gave His Word for correction.<sup class="ref"><a href="#ref-31">[31]</a></sup></span> Teach them one of the Ten Commandments with Luther's explanation of that commandment.
+<span id="cite-27" class="cite-anchor">In the <span class="tooltip">Lutheran Confessions<span class="tooltiptext"><span class="definition-list">The statements of faith gathered in the Book of Concord, which Confessional Lutheran churches hold as the true teaching of Scripture.</span></span></span>, the Lutheran reformers cite the LORD's command in this psalm that kings and rulers be wise and be warned, and they teach that a king who obeys this command should make advancing <span class="tooltip">God's glory<span class="tooltiptext"><span class="definition-list">The honor due to God as people know, trust and praise Him.</span></span></span> his first care.<sup class="ref"><a href="#ref-27">[27]</a></sup></span> <span id="cite-28" class="cite-anchor">In the <span class="tooltip">Large Catechism<span class="tooltiptext"><span class="definition-list">Luther's longer explanation of the chief parts of the Christian faith, one of the Lutheran Confessions.</span></span></span>, <span class="tooltip">Martin Luther<span class="tooltiptext"><span class="definition-list">The teacher of the Reformation (1483-1546), who wrote both the Large and the Small Catechism.</span></span></span> gives everyone who governs others a duty like the king's duty to advance God's glory: most of all, to train the people in their care to <span class="tooltip">honor and praise God<span class="tooltiptext"><span class="definition-list">To know, trust and worship God and to speak well of Him.</span></span></span>, and God will call every one of those leaders to account.<sup class="ref"><a href="#ref-28">[28]</a></sup></span> <span id="cite-29" class="cite-anchor">Luther wrote the <span class="tooltip">Small Catechism<span class="tooltiptext"><span class="definition-list">Luther's short explanation of the chief parts of the Christian faith, in questions and answers.</span></span></span> to help the <span class="tooltip">head of a household<span class="tooltiptext"><span class="definition-list">The person who leads a home and is responsible for the people who live in it.</span></span></span> train that household to honor God, and teaching the Small Catechism is the duty of every head of a household.<sup class="ref"><a href="#ref-29">[29]</a></sup></span> <span id="cite-30" class="cite-anchor">If you lead a household and have never taught the people in your care the Small Catechism, you have left undone a duty God gives you.<sup class="ref"><a href="#ref-30">[30]</a></sup></span> <span id="cite-31" class="cite-anchor">When the people in your care sin, show them their sin from God's Word, because God gave His Word for correction.<sup class="ref"><a href="#ref-31">[31]</a></sup></span> Teach them one of the Ten Commandments with Luther's explanation of that commandment.
 </p>
 
 <p>
@@ -5082,6 +5082,169 @@ The LORD joins <span class="tooltip">trembling<span class="tooltiptext"><span cl
     <li id="ref-50"><a href="#cite-50" class="ref-back">&#8617;</a> Hebrews 2:15 (ESV; see [45]): "and deliver all those who through fear of death were subject to lifelong slavery." The Lutheran Study Bible, note on Psalm 2:11: "God's mercy and protection cause His subjects to rejoice." Philippians 4:4 (ESV): "Rejoice in the Lord always; again I will say, rejoice." That this deliverance frees the person praying to serve and rejoice in God is the study's own application.</li>
   </ol>
 </div>
+</details>
+`
+    },
+{   label: "Psalm 2:12",
+    title: "Kiss the Son",
+    image: "lyre.png",
+    genre: "Royal",
+    parallelism: "Antithetic",
+    text: `
+      <div class="verse-row">
+        <div class="verse-num">2:12</div>
+        <div class="verse-content"><div data-verse-swap="0"></div></div>
+      </div>
+    `,
+    versions: {
+      ESV: [`Kiss the Son,<br>lest he be angry, and you perish in the way,<br>for his wrath is quickly kindled.<br>Blessed are all who take refuge in him.<br><small>(ESV)</small>`],
+      KJV: [`Kiss the Son, lest he be angry, and ye perish from the way, when his wrath is kindled but a little. Blessed are all they that put their trust in him.<br><small>(KJV)</small>`],
+      NASB: [`Kiss the Son, that He not be angry and you perish on the way,<br>For His wrath may be kindled quickly.<br>How blessed are all who take refuge in Him!<br><small>(NASB)</small>`],
+      NIV: [`Kiss his son, or he will be angry<br>and your way will lead to your destruction,<br>for his wrath can flare up in a moment.<br>Blessed are all who take refuge in him.<br><small>(NIV)</small>`],
+      MT: [`<span class="hebrew-text" dir="rtl">נַשְּׁקוּ־בַר פֶּן־יֶאֱנַף וְתֹאבְדוּ דֶרֶךְ כִּי־יִבְעַר כִּמְעַט אַפּוֹ אַשְׁרֵי כָּל־חוֹסֵי בוֹ</span><br><small>(MT &#8212; Masoretic Text)</small>`]
+    },
+    insight: `
+<details class="study-section">
+<summary>Word Analysis</summary>
+<br>
+<span class="tooltip">
+    <strong>Kiss</strong>
+    <span class="tooltiptext">
+        <span class="hebrew-row">
+            <span class="hebrew-text" dir="rtl">נַשְּׁקוּ</span>
+            <span class="transliteration">(nashshequ)</span>
+        </span>
+        <span class="definition-list">
+            Piel imperative, masculine plural, of <span dir="rtl">נָשַׁק</span> (nashaq), "kiss." The Lutheran Study Bible's note on this word: "A subject acknowledged the dominance of a king by kissing the hem of his garment or his hand."
+        </span>
+        <span class="tt-divider"></span>
+        <small class="references">
+            Biblical Usage: 1 Samuel 10:1, "and kissed him" (Samuel kissing Saul) &#8212; the same word, there in the Qal stem instead of the Piel used here
+        </small>
+    </span>
+</span>
+the
+<span class="tooltip">
+    <strong>Son</strong>
+    <span class="tooltiptext">
+        <span class="hebrew-row">
+            <span class="hebrew-text" dir="rtl">בַר</span>
+            <span class="transliteration">(bar)</span>
+        </span>
+        <span class="definition-list">
+            Noun, masculine singular, of <span dir="rtl">בַּר</span> (bar), "son," with no word for "the" in the Hebrew. In the Brown-Driver-Briggs Hebrew lexicon, bar is an "Aramaism for <span dir="rtl">בֵּן</span>" (ben), the usual Hebrew word for "son": bar is the word for "son" in Aramaic. A separate word spelled the same, bar, means "pure, clean." Aquila and Symmachus, early translators of the Old Testament into Greek, and Jerome, in his Latin translation of the Psalms from the Hebrew, read that word here, in the sense "kiss purely, do sincere homage." Young's Literal Translation also departs from "son," with "the Chosen One." Brown-Driver-Briggs lists "kiss the son" first and marks the "kiss purely" reading "perhaps."
+        </span>
+        <span class="tt-divider"></span>
+        <small class="references">
+            Biblical Usage: Proverbs 31:2, "What are you doing, son of my womb?" &#8212; the same noun, bar
+        </small>
+    </span>
+</span>,
+lest he
+<span class="tooltip">
+    <strong>be angry</strong>
+    <span class="tooltiptext">
+        <span class="hebrew-row">
+            <span class="hebrew-text" dir="rtl">יֶאֱנַף</span>
+            <span class="transliteration">(ye'enaf)</span>
+        </span>
+        <span class="definition-list">
+            Qal imperfect, third person masculine singular, of <span dir="rtl">אָנַף</span> ('anaf), "be angry."
+        </span>
+        <span class="tt-divider"></span>
+        <small class="references">
+            Biblical Usage: Psalm 79:5, "Will you be angry forever?" &#8212; the same word in the same stem (Qal imperfect), there in the second person, "you"
+        </small>
+    </span>
+</span>,
+and you
+<span class="tooltip">
+    <strong>perish in the way</strong>
+    <span class="tooltiptext">
+        <span class="hebrew-row">
+            <span class="hebrew-text" dir="rtl">וְתֹאבְדוּ דֶרֶךְ</span>
+            <span class="transliteration">(wetovedu derekh)</span>
+        </span>
+        <span class="definition-list">
+            The prefix <span dir="rtl">וְ</span>, "and," plus a Qal form, second person masculine plural, of <span dir="rtl">אָבַד</span> (avad). The Brown-Driver-Briggs Hebrew lexicon lists this verse under "perish, be exterminated (judgment for sin)," among verses about nations other than Israel. Then <span dir="rtl">דֶּרֶךְ</span> (derekh), "way," with no word for "in" before derekh in the Hebrew. The ESV reads "perish in the way," the King James Version reads "perish from the way," and Young's Literal Translation reads "lose the way."
+        </span>
+        <span class="tt-divider"></span>
+        <small class="references">
+            Biblical Usage: Deuteronomy 4:26, "you will soon utterly perish from the land" &#8212; the same word and stem, also addressed to "you" plural, there with "from" written in the Hebrew
+        </small>
+    </span>
+</span>,
+for
+<span class="tooltip">
+    <strong>his wrath</strong>
+    <span class="tooltiptext">
+        <span class="hebrew-row">
+            <span class="hebrew-text" dir="rtl">אַפּוֹ</span>
+            <span class="transliteration">(appo)</span>
+        </span>
+        <span class="definition-list">
+            Noun, masculine singular, of <span dir="rtl">אַף</span> (aph), "anger," plus the ending "his." The noun aph comes from the same root as <span dir="rtl">אָנַף</span> ('anaf), "be angry," earlier in this verse.
+        </span>
+        <span class="tt-divider"></span>
+        <small class="references">
+            Biblical Usage: Isaiah 30:27, "burning with his anger" &#8212; "his anger" is the same form, appo
+        </small>
+    </span>
+</span>
+<span class="tooltip">
+    <strong>is quickly kindled</strong>
+    <span class="tooltiptext">
+        <span class="hebrew-row">
+            <span class="hebrew-text" dir="rtl">יִבְעַר כִּמְעַט</span>
+            <span class="transliteration">(yiv'ar kim'at)</span>
+        </span>
+        <span class="definition-list">
+            Qal imperfect, third person masculine singular, of <span dir="rtl">בָּעַר</span> (ba'ar), "begin to burn, be kindled," used here in a figurative sense. Then <span dir="rtl">כִּמְעַט</span> (kim'at), literally "like a little," which with an imperfect verb means "quickly." The King James Version's "kindled but a little" follows the literal wording.
+        </span>
+        <span class="tt-divider"></span>
+        <small class="references">
+            Biblical Usage: Psalm 81:14 (81:15 in the Hebrew), "I would soon subdue their enemies" &#8212; "soon" is the same kim'at, also with an imperfect verb
+        </small>
+    </span>
+</span>.
+<span class="tooltip">
+    <strong>Blessed</strong>
+    <span class="tooltiptext">
+        <span class="hebrew-row">
+            <span class="hebrew-text" dir="rtl">אַשְׁרֵי</span>
+            <span class="transliteration">(ashrei)</span>
+        </span>
+        <span class="definition-list">
+            An exclamation, "O happiness, blessedness of," here placed before "all" and a participle ("all who take refuge").
+        </span>
+        <span class="tt-divider"></span>
+        <small class="references">
+            Biblical Usage: Isaiah 30:18, "blessed are all those who wait for him" &#8212; the same word, also before "all" and a participle
+        </small>
+    </span>
+</span>
+are
+<span class="tooltip">
+    <strong>all who take refuge in him</strong>
+    <span class="tooltiptext">
+        <span class="hebrew-row">
+            <span class="hebrew-text" dir="rtl">כָּל־חוֹסֵי בוֹ</span>
+            <span class="transliteration">(kol-chosei vo)</span>
+        </span>
+        <span class="definition-list">
+            <span dir="rtl">כָּל</span> (kol), "all," plus the Qal participle, masculine plural, of <span dir="rtl">חָסָה</span> (chasah), "seek refuge," then <span dir="rtl">בוֹ</span> (vo), "in him": literally "all those seeking refuge in him."
+        </span>
+        <span class="tt-divider"></span>
+        <small class="references">
+            Biblical Usage: Nahum 1:7, "he knows those who take refuge in him" &#8212; the same participle, followed by the same "in him"
+        </small>
+    </span>
+</span>.
+<p>
+  <span class="selah-marker">
+    <em>SELAH</em>
+  </span>
+</p>
 </details>
 `
     },
