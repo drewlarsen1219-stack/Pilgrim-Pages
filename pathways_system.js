@@ -19,6 +19,7 @@ const VP_SKILL_DATA = [
 let vpSkillsData        = VP_SKILL_DATA.map(s => ({ ...s, score: 0, completed: false }));
 let vpCompletedPathways = [];
 let vpPathwayProgress   = {};
+let vpTaskSwaps         = {};   // { pathwayId: { taskId: true } } = the user chose task.alt
 let vpCurrentPathway    = null;
 let vpUserName          = '';
 let vpIsLoggedIn        = false;
@@ -47,6 +48,7 @@ function vpSaveToLocal() {
     skills: vpSkillsData.map(s => ({ score: s.score, completed: s.completed })),
     completedPathways: vpCompletedPathways,
     pathwayProgress: vpPathwayProgress,
+    taskSwaps: vpTaskSwaps,
     estimatedDomains: vpEstimatedDomains,
   };
   localStorage.setItem('victoryPages_v1', JSON.stringify(data));
@@ -72,6 +74,7 @@ function vpApplyData(data) {
   vpMilestonesShown   = data.milestonesShown    || [];
   vpCompletedPathways = data.completedPathways  || [];
   vpPathwayProgress   = data.pathwayProgress    || {};
+  vpTaskSwaps         = vpCleanSwaps(data.taskSwaps);
   vpEstimatedDomains  = data.estimatedDomains   || [];
   return true;
 }
@@ -418,7 +421,13 @@ const VP_PATHWAYS_DATA = {
             howTo: ['For one week, notice thoughts that produce anxiety, anger, lust, envy, or despair','Write the specific thought — not "anxiety" but "I am going to fail and everyone will see it"','Identify what triggers each thought','Ask of each: Is this true? Is it useful? Does it align with Philippians 4:8?'],
             recommendations: ['You cannot fight what you have not named','Most destructive patterns repeat daily — they will not be hard to find','Bring them into the light honestly — God already knows them'],
             commonErrors: ['Writing vague categories instead of the specific recurring sentence','Judging yourself for having the thought instead of analyzing it','Stopping at one pattern when there are usually three or four'],
-            sources: ['2 Corinthians 10:5','Philippians 4:8','Powlison, D. "Seeing with New Eyes"'] } },
+            sources: ['2 Corinthians 10:5','Philippians 4:8','Powlison, D. "Seeing with New Eyes"'] },
+          alt: { text: 'Once a day for 5 days, write down one thought that troubled you and one true sentence from Scripture that answers it',
+            guidance: {
+              howTo: ['Pick one time, such as after supper, and write one thought from that day in a plain sentence: "I am on my own in this"','Under it, copy one sentence from the Bible that answers it. If you need a place to start: worry → 1 Peter 5:7; fear → Isaiah 41:10; guilt → 1 John 1:9; feeling alone → Hebrews 13:5 (the last part)','Read the Bible sentence out loud once, then close the notebook','After the fifth entry, circle the thought that came up most or weighed on you most — that is the one to use in the next step'],
+              recommendations: ['Your comfort is what Christ has done and promised, not how well you do this or how calm you feel afterward','If the thought is about a real sin, do not argue with it — confess it to God and hear His promise: Jesus died for your sins, and everyone who trusts in Him is forgiven','If your thoughts are heavy or do not let up, please talk to your pastor or a doctor — you do not have to carry them alone. If you think about hurting yourself, call or text 988 (US) right away, or call 911 if you are in danger now'],
+              commonErrors: ['Watching your thoughts all day — one thought, once a day, is enough','Quitting or doubling up after a missed day — just write the next one; the 5 days do not have to be in a row','Answering with a pep talk to yourself instead of what God says'],
+              sources: ['Psalm 94:19','1 Peter 5:7','1 John 1:9'] } } },
         { id: 'mtl_2', text: 'Choose a Scripture passage that directly counters your most frequent destructive thought and memorize it — then use it when the thought appears',
           guidance: {
             howTo: ['Match passage to thought: anxiety → Matthew 6:25-27; shame → Romans 8:1; fear → Psalm 27:1; anger → Proverbs 15:1','Memorize the passage in 2 weeks using daily repetition — say it aloud','When the destructive thought appears, speak the passage aloud as a response','Use it as a replacement, not just a suppression'],
@@ -2062,12 +2071,16 @@ window.vpShowPathwayDetail = function(pathwayId) {
   const done     = countCompletedTasks(pw);
   const allDone  = vpIsPathwayComplete(pw);
 
-  const taskItems = pw.tasks.map(task => {
+  const taskItems = pw.tasks.map(baseTask => {
+    const task = vpActiveTask(pw.id, baseTask);
     const isComplete = progress[task.id] === true;
+    const swapLink = baseTask.alt && !isComplete
+      ? `<br><a href="javascript:void(0)" class="link-button" style="font-size:0.85em;display:inline-block;margin-top:4px;" onclick="vpSwapTask('${pw.id}','${task.id}')">${vpIsTaskSwapped(pw.id, baseTask) ? 'Back to the first assignment' : 'Try a different assignment'}</a>`
+      : '';
     return `
       <div style="display:flex;align-items:flex-start;gap:6px;padding:6px 0;border-bottom:1px dotted #808080;">
         <span style="cursor:pointer;flex-shrink:0;" onclick="vpToggleTask('${pw.id}','${task.id}')">${isComplete ? '[x]' : '[ ]'}</span>
-        <span style="flex:1;font-size:0.9em;${isComplete ? 'text-decoration:line-through;color:#888;' : ''}">${task.text}</span>
+        <span style="flex:1;font-size:0.9em;${isComplete ? 'text-decoration:line-through;color:#888;' : ''}">${task.text}${swapLink}</span>
         ${task.guidance ? `<a href="javascript:void(0)" class="link-button" style="font-size:0.78em;flex-shrink:0;" onclick="vpShowGuidance('${pw.id}','${task.id}')">info</a>` : ''}
       </div>`;
   }).join('');
@@ -2105,7 +2118,8 @@ window.vpShowPathwayDetail = function(pathwayId) {
 // ── TASK GUIDANCE ───────────────────────────────────────────────────────────
 window.vpShowGuidance = function(pathwayId, taskId) {
   const pw   = vpFindPathwayById(pathwayId);
-  const task = pw && pw.tasks.find(t => t.id === taskId);
+  const baseTask = pw && pw.tasks.find(t => t.id === taskId);
+  const task = baseTask && vpActiveTask(pathwayId, baseTask);
   if (!task || !task.guidance) return;
 
   const g       = task.guidance;
@@ -2144,6 +2158,27 @@ function vpIsPathwayComplete(pw) {
 function countCompletedTasks(pw) {
   const p = vpGetPathwayProgress(pw.id);
   return pw.tasks.filter(t => p[t.id] === true).length;
+}
+// Step swap: a task may carry alt: { text, guidance }. The alternative keeps the
+// original task's id, so progress, completion and rewards count exactly the same.
+function vpIsTaskSwapped(pathwayId, task) {
+  return !!(task.alt && vpTaskSwaps[pathwayId] && vpTaskSwaps[pathwayId][task.id] === true);
+}
+// Keeps only valid { pathwayId: { taskId: true } } entries from a saved file.
+function vpCleanSwaps(raw) {
+  const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+  const out = {};
+  if (!isObj(raw)) return out;
+  Object.keys(raw).forEach(pid => {
+    if (!isObj(raw[pid])) return;
+    Object.keys(raw[pid]).forEach(tid => {
+      if (raw[pid][tid] === true) (out[pid] = out[pid] || {})[tid] = true;
+    });
+  });
+  return out;
+}
+function vpActiveTask(pathwayId, task) {
+  return vpIsTaskSwapped(pathwayId, task) ? { ...task, ...task.alt, id: task.id } : task;
 }
 function vpFindPathwayById(pathwayId) {
   for (const [si, pathways] of Object.entries(VP_PATHWAYS_DATA)) {
@@ -2184,6 +2219,16 @@ function getRecommendedPathways() {
 window.vpToggleTask = function(pathwayId, taskId) {
   if (!vpPathwayProgress[pathwayId]) vpPathwayProgress[pathwayId] = {};
   vpPathwayProgress[pathwayId][taskId] = !vpPathwayProgress[pathwayId][taskId];
+  vpSaveToLocal();
+  vpShowPathwayDetail(pathwayId);
+};
+window.vpSwapTask = function(pathwayId, taskId) {
+  const pw   = vpFindPathwayById(pathwayId);
+  const task = pw && pw.tasks.find(t => t.id === taskId);
+  if (!task || !task.alt || vpGetPathwayProgress(pathwayId)[taskId] === true) return;
+  if (!vpTaskSwaps[pathwayId]) vpTaskSwaps[pathwayId] = {};
+  if (vpTaskSwaps[pathwayId][taskId]) delete vpTaskSwaps[pathwayId][taskId];
+  else vpTaskSwaps[pathwayId][taskId] = true;
   vpSaveToLocal();
   vpShowPathwayDetail(pathwayId);
 };
