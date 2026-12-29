@@ -677,12 +677,14 @@ function shouldSkip(q) {
 
 function shouldSkipForTier(q) {
   if (assessmentMode === 'full') return false;
+  // Refine asks every question in the chosen domain, plus any question from
+  // another domain that decides whether one of them is shown
+  if (assessmentMode === 'refine') {
+    return q.section !== vpRefineSection &&
+      !assessmentData.some(d => d.section === vpRefineSection && d.showIf && d.showIf.id === q.id);
+  }
   if (q.weight === 0) return false; // gate questions always show
   if (assessmentMode === 'quick') return !QUICK_SCAN_IDS.has(q.id);
-  if (assessmentMode === 'refine') {
-    if (q.section !== vpRefineSection) return true;
-    return QUICK_SCAN_IDS.has(q.id); // skip tier-1 already answered
-  }
   return false;
 }
 
@@ -977,6 +979,8 @@ function calculateScores() {
   const sections = {};
 
   assessmentData.forEach(q => {
+    // Refine scores only its own domain, so the other saved scores are left alone
+    if (assessmentMode === 'refine' && q.section !== vpRefineSection) return;
     if (!sections[q.section]) sections[q.section] = { earned: 0, total: 0 };
     if (!q.weight || q.weight <= 0) return;
     if (shouldSkip(q)) return;
