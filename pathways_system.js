@@ -33,8 +33,182 @@ let vpMilestonesShown   = [];
 let vpEstimatedDomains  = [];
 
 // ── LOCAL SAVE / LOAD ──────────────────────────────────────────────────────
-function vpSaveToLocal() {
-  const data = {
+const VP_SAVE_KEY   = 'victoryPages_v1';
+const VP_BACKUP_KEY = 'victoryPages_backup_v1';   // one earlier copy, same format
+
+function vpEscape(text) {
+  return String(text).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+}
+
+function vpIsValidSave(data) {
+  return !!data && typeof data === 'object' && Array.isArray(data.skills) &&
+    data.skills.length > 0 && data.skills.every(s => !!s && typeof s === 'object');
+}
+
+// status: 'none' | 'ok' | 'corrupt'
+function vpReadSave(raw) {
+  if (!raw) return { status: 'none', raw: null, data: null };
+  try {
+    const data = JSON.parse(raw);
+    if (vpIsValidSave(data)) return { status: 'ok', raw, data };
+  } catch (e) {}
+  return { status: 'corrupt', raw, data: null };
+}
+
+function vpPeekSave(key) {
+  try { return vpReadSave(localStorage.getItem(key)); }
+  catch (e) { return vpReadSave(null); }
+}
+
+// The saved profile, or the one in memory if someone is logged in and storage has none
+function vpCurrentProfile() {
+  const stored = vpPeekSave(VP_SAVE_KEY);
+  if (stored.status === 'ok' || !vpIsLoggedIn) return stored;
+  return vpReadSave(JSON.stringify(vpBuildSaveData()));
+}
+
+function vpOwnerText(data) {
+  const name = data && typeof data.userName === 'string' ? data.userName.trim() : '';
+  return name ? `${vpEscape(name)}'s progress` : 'progress with no name';
+}
+function vpSavedText(data) {
+  const d = new Date((data && data.savedAt) || NaN);
+  return isNaN(d) ? '' : ` (saved ${d.toLocaleDateString()}, ${d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })})`;
+}
+
+// What happens to the backup slot when `current` leaves the main slot.
+// backupRaw undefined = leave the slot alone. conflict = a readable copy that would be lost.
+function vpPlanBackup(current, incomingRaw) {
+  // Nothing here, or the incoming file is identical to what is here: nothing leaves
+  if (current.status === 'none' || current.raw === incomingRaw) return { backupRaw: undefined, conflict: null };
+  const backup = vpPeekSave(VP_BACKUP_KEY);
+  if (current.status === 'corrupt') {
+    return { backupRaw: backup.status === 'ok' ? undefined : current.raw, conflict: null };
+  }
+  const lost = backup.status === 'ok' && backup.raw !== current.raw && backup.raw !== incomingRaw;
+  return { backupRaw: current.raw, conflict: lost ? backup : null };
+}
+
+let vpUndoFailed = false;   // the last failed write could not be put back
+let vpLostCopies = [];      // texts that are no longer in storage because of that
+
+function vpForgetStoredCopies() {
+  const now = [VP_SAVE_KEY, VP_BACKUP_KEY].map(key => vpPeekSave(key).raw);
+  vpLostCopies = vpLostCopies.filter(raw => !now.includes(raw));
+}
+
+// Writes both slots or neither. backupRaw: undefined = leave alone, null = remove.
+function vpWriteSlots(mainRaw, backupRaw) {
+  let oldMain, oldBackup;
+  try {
+    oldMain   = localStorage.getItem(VP_SAVE_KEY);
+    oldBackup = localStorage.getItem(VP_BACKUP_KEY);
+  } catch (e) { return false; }
+  try {
+    if (typeof backupRaw === 'string') localStorage.setItem(VP_BACKUP_KEY, backupRaw);
+    localStorage.setItem(VP_SAVE_KEY, mainRaw);
+    if (backupRaw === null) localStorage.removeItem(VP_BACKUP_KEY);
+    vpForgetStoredCopies();
+    return true;
+  } catch (e) {
+    const undo = (key, old) => {
+      try {
+        if (localStorage.getItem(key) === old) return true;
+        if (old === null) localStorage.removeItem(key);
+        else localStorage.setItem(key, old);
+        return true;
+      } catch (e2) { return false; }
+    };
+    const backupUndone = undo(VP_BACKUP_KEY, oldBackup);
+    const mainUndone   = undo(VP_SAVE_KEY, oldMain);
+    vpUndoFailed = !backupUndone || !mainUndone;
+    if (vpUndoFailed) {
+      const now = [VP_SAVE_KEY, VP_BACKUP_KEY].map(key => vpPeekSave(key).raw);
+      [oldMain, oldBackup].forEach(old => {
+        if (old && !now.includes(old) && !vpLostCopies.includes(old)) vpLostCopies.push(old);
+      });
+    }
+    return false;
+  }
+}
+
+// Every profile variable goes back to its starting value, not only the name
+function vpResetProfile() {
+  vpSkillsData        = VP_SKILL_DATA.map(s => ({ ...s, score: 0, completed: false }));
+  vpCompletedPathways = [];
+  vpPathwayProgress   = {};
+  vpTaskSwaps         = {};
+  vpCurrentPathway    = null;
+  vpUserName          = '';
+  vpIsLoggedIn        = false;
+  vpStreak            = 0;
+  vpLastVisit         = '';
+  vpFirstUse          = '';
+  vpLastReflection    = '';
+  vpReflections       = [];
+  vpScoreHistory      = [];
+  vpMilestonesShown   = [];
+  vpEstimatedDomains  = [];
+  window._vpJustCompleted = null;
+  window._vpMilestone     = null;
+  if (window._vpStatusAnim) { clearInterval(window._vpStatusAnim); window._vpStatusAnim = null; }
+}
+
+function vpEnterHome() {
+  const heading = document.getElementById('page-heading');
+  if (heading) heading.textContent = vpUserName ? `Welcome, ${vpUserName}! Alleluia!` : 'Pilgrim Pace — Your Pathways. Alleluia!';
+  renderPathwaysNav();
+  attachSidebarStatusBar();
+  vpGoHome();
+}
+
+function vpShowSaveFailed(backAction, backLabel) {
+  vpForgetStoredCopies();
+  const lost = vpLostCopies.map((raw, i) => {
+    const save = vpReadSave(raw);
+    return `<p>${save.status === 'ok' ? vpOwnerText(save.data) + vpSavedText(save.data) : 'A copy that can\'t be read'}
+      <a href="javascript:void(0)" class="link-button" onclick="vpDownloadLost(${i})">Download it</a></p>`;
+  }).join('');
+  const message = lost
+    ? `<p>This browser would not save, and it could not put everything back. This is no longer stored in this browser. Download it before you go on, or it is gone when this page closes:</p>${lost}`
+    : vpUndoFailed
+    ? '<p>This browser would not save. Nothing was erased, but the earlier copy kept here may have changed.</p>'
+    : '<p>This browser would not save, so nothing was changed. Its storage may be full or turned off.</p>';
+  document.getElementById('display-pane').innerHTML = `
+    <div class="assessment-container">
+      <h3>Not Saved</h3>
+      <hr>
+      ${message}
+      <hr>
+      <a href="javascript:void(0)" class="link-button" onclick="${backAction}">&#8592; ${backLabel}</a>
+    </div>`;
+}
+
+function vpDownloadSlot(key, filename) {
+  vpDownloadText(vpPeekSave(key).raw, filename);
+}
+function vpDownloadText(raw, filename) {
+  if (!raw) return;
+  const url = URL.createObjectURL(new Blob([raw], { type: 'application/json' }));
+  const a   = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+window.vpDownloadBackup     = function() { vpDownloadSlot(VP_BACKUP_KEY, 'vp_export_earlier_copy.json'); };
+window.vpDownloadCurrent    = function() {
+  vpDownloadText(vpCurrentProfile().raw, 'vp_export.json');
+  const note = document.getElementById('vp-download-note');
+  if (!note) return;
+  note.textContent = 'Downloaded';
+  setTimeout(() => { note.textContent = ''; }, 2500);
+};
+window.vpDownloadLost       = function(i) { vpDownloadText(vpLostCopies[i], 'vp_export_earlier_copy.json'); };
+window.vpDownloadUnreadable = function() { vpDownloadSlot(VP_SAVE_KEY, 'vp_unreadable_save.json'); };
+
+function vpBuildSaveData() {
+  return {
     v: 1,
     savedAt: new Date().toISOString(),
     userName: vpUserName,
@@ -51,37 +225,47 @@ function vpSaveToLocal() {
     taskSwaps: vpTaskSwaps,
     estimatedDomains: vpEstimatedDomains,
   };
-  localStorage.setItem('victoryPages_v1', JSON.stringify(data));
+}
+function vpSaveToLocal() {
+  localStorage.setItem(VP_SAVE_KEY, JSON.stringify(vpBuildSaveData()));
 }
 
 function vpApplyData(data) {
-  if (!data || !data.skills) return false;
+  if (!vpIsValidSave(data)) return false;
+  const list = v => Array.isArray(v) ? v : [];
+  const text = v => typeof v === 'string' ? v : '';
+  const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+  vpResetProfile();
   // Tolerate saves from before Spirit was added
   data.skills.forEach((s, i) => {
     if (i < vpSkillsData.length) {
-      vpSkillsData[i].score     = s.score     || 0;
-      vpSkillsData[i].completed = s.completed || false;
+      vpSkillsData[i].score     = Math.min(100, Math.max(0, Number(s.score) || 0));
+      vpSkillsData[i].completed = !!s.completed;
     }
   });
-  vpUserName          = data.userName           || '';
+  vpUserName          = text(data.userName);
   vpIsLoggedIn        = true;
-  vpStreak            = data.streak             || 0;
-  vpLastVisit         = data.lastVisit          || '';
-  vpFirstUse          = data.firstUse           || '';
-  vpLastReflection    = data.lastReflection     || '';
-  vpReflections       = data.reflections        || [];
-  vpScoreHistory      = data.scoreHistory       || [];
-  vpMilestonesShown   = data.milestonesShown    || [];
-  vpCompletedPathways = data.completedPathways  || [];
-  vpPathwayProgress   = data.pathwayProgress    || {};
+  vpStreak            = Number(data.streak) || 0;
+  vpLastVisit         = text(data.lastVisit);
+  vpFirstUse          = text(data.firstUse);
+  vpLastReflection    = text(data.lastReflection);
+  vpReflections       = list(data.reflections);
+  vpScoreHistory      = list(data.scoreHistory).filter(h => h && Array.isArray(h.scores));
+  vpMilestonesShown   = list(data.milestonesShown);
+  vpCompletedPathways = list(data.completedPathways);
+  if (isObj(data.pathwayProgress)) {
+    Object.keys(data.pathwayProgress).forEach(id => {
+      if (isObj(data.pathwayProgress[id])) vpPathwayProgress[id] = data.pathwayProgress[id];
+    });
+  }
   vpTaskSwaps         = vpCleanSwaps(data.taskSwaps);
-  vpEstimatedDomains  = data.estimatedDomains   || [];
+  vpEstimatedDomains  = list(data.estimatedDomains);
   return true;
 }
 
 function vpLoadFromLocal() {
   try {
-    const raw = localStorage.getItem('victoryPages_v1');
+    const raw = localStorage.getItem(VP_SAVE_KEY);
     if (!raw) return null;
     const data = JSON.parse(raw);
     if (!vpApplyData(data)) return null;
@@ -89,44 +273,176 @@ function vpLoadFromLocal() {
   } catch (e) { return null; }
 }
 
+let vpConflictRaw = null;
+
+// atSave: the assessment is finished and waiting to be saved
+function vpShowBackupConflict(backup, current, atSave) {
+  vpConflictRaw = backup.raw;
+  const other = vpOwnerText(backup.data);
+  document.getElementById('display-pane').innerHTML = `
+    <div class="assessment-container">
+      <p><strong>There is already an earlier copy</strong></p>
+      <hr>
+      <p>This browser keeps one earlier copy, and right now it holds ${other}${vpSavedText(backup.data)}.</p>
+      <p>If you go on, ${vpOwnerText(current.data)}${vpSavedText(current.data)} becomes the earlier copy${atSave ? '' : ' when you finish'}, and the copy held now is erased from this browser. Download it first if anyone may want it.</p>
+      <hr>
+      <div class="save-load-zone">
+        <a href="javascript:void(0)" class="link-button" onclick="vpDownloadBackup()">Download that copy</a>
+        <a href="javascript:void(0)" class="link-button" onclick="vpAgreeReplaceBackup(${atSave})">Replace it and go on</a>
+        ${atSave ? '' : `<a href="javascript:void(0)" class="link-button" onclick="vpAskSwitch()">Switch to that copy instead</a>`}
+        <a href="javascript:void(0)" class="link-button" onclick="${atSave ? 'showResults()' : "showContent('pathfinder')"}">&#8592; Back</a>
+      </div>
+    </div>`;
+}
+
+window.vpAgreeReplaceBackup = function(atSave) {
+  if (atSave) {
+    vpAssessmentTarget.replaceBackup = vpConflictRaw;
+    enterPathwaysMode();
+  } else {
+    showStartScreen({ kind: 'new', replaceBackup: vpConflictRaw });
+  }
+};
+
+function vpBackupLine() {
+  const backup = vpPeekSave(VP_BACKUP_KEY);
+  if (backup.status === 'none') return '';
+  if (backup.status === 'corrupt') return `
+    <div style="margin-top:8px;">An earlier copy that can't be read is kept here.
+      <a href="javascript:void(0)" class="link-button" onclick="vpDownloadBackup()">Download it</a></div>`;
+  return `
+    <div style="margin-top:8px;">Earlier copy: ${vpOwnerText(backup.data)}${vpSavedText(backup.data)}
+      <a href="javascript:void(0)" class="link-button" onclick="vpAskSwitch()">Switch to it</a></div>`;
+}
+
+let vpSwitchRaw = null;   // the earlier copy the Switch panel is showing
+
+window.vpAskSwitch = function() {
+  const backup  = vpPeekSave(VP_BACKUP_KEY);
+  const current = vpCurrentProfile();
+  if (backup.status !== 'ok') return;
+  vpSwitchRaw = backup.raw;
+  const stays = current.status === 'none' ? '' : current.status === 'ok'
+    ? `<p>What is here now, ${vpOwnerText(current.data)}${vpSavedText(current.data)}, becomes the earlier copy. You can switch back the same way.</p>`
+    : '<p>The save here now can\'t be read. It is set aside, and you can download it from the Skills page.</p>';
+  document.getElementById('display-pane').innerHTML = `
+    <div class="assessment-container">
+      <p><strong>Switch to the earlier copy?</strong></p>
+      <hr>
+      <p>This opens ${vpOwnerText(backup.data)}${vpSavedText(backup.data)}.</p>
+      ${stays}
+      <hr>
+      <div class="save-load-zone">
+        <a href="javascript:void(0)" class="link-button" onclick="vpSwitchToBackup()">Switch</a>
+        <a href="javascript:void(0)" class="link-button" onclick="vpCancelPanel()">Cancel</a>
+      </div>
+    </div>`;
+};
+
+window.vpSwitchToBackup = function() {
+  const backup  = vpPeekSave(VP_BACKUP_KEY);
+  const current = vpCurrentProfile();
+  if (backup.status !== 'ok') { vpCancelPanel(); return; }
+  if (backup.raw !== vpSwitchRaw) { vpAskSwitch(); return; }   // it changed since the panel was drawn
+  if (!vpWriteSlots(backup.raw, current.raw)) {   // current.raw null = slot is emptied
+    vpShowSaveFailed('vpCancelPanel()', 'Back');
+    return;
+  }
+  vpLoadExistingUser();
+};
+
+window.vpCancelPanel = function() {
+  if (vpIsLoggedIn) renderSkillTracker();
+  // Existing User opens a readable save at once, so Cancel must not go there
+  else if (vpPeekSave(VP_SAVE_KEY).status === 'ok') showContent('pathfinder');
+  else vpLoadExistingUser();
+};
+
+// Lets Tab reach a file-picking label, and Enter or Space open it
+const VP_FILE_KEYS = ` tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"`;
+
+let vpPendingImport = null;   // { raw, data, shownBackup }
+
+function vpImportError(message) {
+  document.getElementById('display-pane').innerHTML = `
+    <div class="assessment-container">
+      <p style="color:darkred;">${message}</p>
+      <p>Nothing was changed.</p>
+      <hr>
+      <a href="javascript:void(0)" class="link-button" onclick="vpCancelPanel()">&#8592; Back</a>
+    </div>`;
+}
+
 window.vpImportFromFile = function(event) {
   const file = event.target.files[0];
   if (!file) return;
   const reader = new FileReader();
+  reader.onerror = () => vpImportError('Could not read that file.');
   reader.onload = function(e) {
-    try {
-      const data = JSON.parse(e.target.result);
-      if (!vpApplyData(data)) {
-        document.getElementById('display-pane').innerHTML = `
-          <div class="assessment-container">
-            <p style="color:darkred;">That file does not appear to be a valid Pilgrim Pace save.</p>
-            <hr>
-            <a href="javascript:void(0)" class="link-button" onclick="vpLoadExistingUser()">Try again</a>
-          </div>`;
-        return;
-      }
-      vpSaveToLocal();
-      vpSnapshotScores();
-      vpUpdateStreak();
-      const welcome = document.getElementById('sidebar-welcome');
-      if (welcome) welcome.textContent = vpUserName ? `Welcome, ${vpUserName}!` : 'Welcome!';
-      renderPathwaysNav();
-      attachSidebarStatusBar();
-      vpGoHome();
-    } catch (err) {
-      document.getElementById('display-pane').innerHTML = `
-        <div class="assessment-container">
-          <p style="color:darkred;">Could not read that file. Make sure it is a valid vp_export.json.</p>
-          <hr>
-          <a href="javascript:void(0)" class="link-button" onclick="vpLoadExistingUser()">Try again</a>
-        </div>`;
+    let data;
+    try { data = JSON.parse(e.target.result); }
+    catch (err) { vpImportError('Could not read that file. Make sure it is a valid vp_export.json.'); return; }
+    if (!vpIsValidSave(data)) {
+      vpImportError(data && data.userAnswers
+        ? 'That file holds unfinished assessment answers, not saved progress. To use it, reload this page, open Pathways &gt; New User, start the assessment, then click Load.'
+        : 'That file does not appear to be a valid Pilgrim Pace save.');
+      return;
     }
+    vpPendingImport = { raw: e.target.result, data, shownBackup: null };
+    if (vpCurrentProfile().status === 'none') vpConfirmImport();
+    else vpShowImportConfirm();
   };
   reader.readAsText(file);
 };
 
+function vpShowImportConfirm() {
+  const current = vpCurrentProfile();
+  const plan    = vpPlanBackup(current, vpPendingImport.raw);
+  vpPendingImport.shownBackup = plan.conflict ? plan.conflict.raw : null;
+  const here = current.status === 'ok'
+    ? `${vpOwnerText(current.data)}${vpSavedText(current.data)}` : 'a save that can\'t be read';
+  const other = plan.conflict ? vpOwnerText(plan.conflict.data) : '';
+  const kept = plan.conflict
+    ? `<p>What is here now becomes the earlier copy. That erases the earlier copy this browser already holds: ${other}${vpSavedText(plan.conflict.data)}. Download it first if anyone may want it.</p>`
+    : plan.backupRaw !== undefined
+    ? (current.status === 'ok'
+      ? '<p>What is here now is kept as the earlier copy, so you can switch back.</p>'
+      : '<p>The save here now is set aside, and you can download it from the Skills page.</p>')
+    : current.status === 'corrupt'
+    ? `<p>The save here now is not kept, because the earlier copy is readable and stays. <a href="javascript:void(0)" class="link-button" onclick="vpDownloadUnreadable()">Download it</a> first if you want it.</p>` : '';
+  document.getElementById('display-pane').innerHTML = `
+    <div class="assessment-container">
+      <p><strong>Load this file?</strong></p>
+      <hr>
+      <p>The file holds ${vpOwnerText(vpPendingImport.data)}${vpSavedText(vpPendingImport.data)}.</p>
+      <p>This replaces what is here now: ${here}.</p>
+      ${kept}
+      <hr>
+      <div class="save-load-zone">
+        <a href="javascript:void(0)" class="link-button" onclick="vpConfirmImport()">Load the file</a>
+        ${plan.conflict ? `<a href="javascript:void(0)" class="link-button" onclick="vpDownloadBackup()">Download the earlier copy</a>` : ''}
+        <a href="javascript:void(0)" class="link-button" onclick="vpCancelPanel()">Cancel</a>
+      </div>
+    </div>`;
+}
+
+window.vpConfirmImport = function() {
+  if (!vpPendingImport) return;
+  const plan = vpPlanBackup(vpCurrentProfile(), vpPendingImport.raw);
+  if (plan.conflict && plan.conflict.raw !== vpPendingImport.shownBackup) {
+    vpShowImportConfirm();             // the earlier copy changed since the panel was drawn
+    return;
+  }
+  if (!vpWriteSlots(JSON.stringify(vpPendingImport.data), plan.backupRaw)) {
+    vpShowSaveFailed('vpCancelPanel()', 'Back');
+    return;
+  }
+  vpPendingImport = null;
+  vpLoadExistingUser();
+};
+
 window.vpHasSave = function() {
-  return !!localStorage.getItem('victoryPages_v1');
+  return !!localStorage.getItem(VP_SAVE_KEY);
 };
 
 function vpSnapshotScores() {
@@ -182,13 +498,13 @@ window.vpSkipReflection = function() {
   vpGoHome();
 };
 
-function vpUpdateStreak() {
+function vpUpdateStreak(save = true) {
   const today = new Date().toDateString();
   if (vpLastVisit === today) return;
   const yesterday = new Date(Date.now() - 86400000).toDateString();
   vpStreak    = vpLastVisit === yesterday ? vpStreak + 1 : 1;
   vpLastVisit = today;
-  vpSaveToLocal();
+  if (save) vpSaveToLocal();
 }
 
 window.vpLoadExistingUser = function() {
@@ -196,25 +512,26 @@ window.vpLoadExistingUser = function() {
   if (!date) {
     document.getElementById('display-pane').innerHTML = `
       <div class="assessment-container">
-        <p>No saved progress found in this browser.</p>
+        ${vpPeekSave(VP_SAVE_KEY).status === 'corrupt'
+          ? `<p>The saved progress in this browser can't be read.
+              <a href="javascript:void(0)" class="link-button" onclick="vpDownloadUnreadable()">Download it</a></p>`
+          : '<p>No saved progress found in this browser.</p>'}
         <hr>
         <p style="margin:0 0 8px 0;">Have a saved file? Load it here:</p>
-        <label class="classic-3d-button" style="cursor:pointer;display:inline-block;">
+        <label class="classic-3d-button" style="cursor:pointer;display:inline-block;"${VP_FILE_KEYS}>
           Choose vp_export.json
           <input type="file" accept=".json" style="display:none;" onchange="vpImportFromFile(event)">
         </label>
+        ${vpBackupLine()}
         <hr>
         <a href="javascript:void(0)" class="link-button" onclick="showContent('pathfinder')">Start as New User instead</a>
       </div>`;
     return;
   }
   vpSnapshotScores();
-  vpUpdateStreak();
-  const heading = document.getElementById('page-heading');
-  if (heading) heading.textContent = vpUserName ? `Welcome, ${vpUserName}! Alleluia!` : 'Pilgrim Pace — Your Pathways. Alleluia!';
-  renderPathwaysNav();
-  attachSidebarStatusBar();
-  vpGoHome();
+  // The profile is loaded and stored already; a full disk must not leave an old panel on screen
+  try { vpUpdateStreak(); } catch (e) {}
+  vpEnterHome();
 };
 
 // ── DAILY SCRIPTURE ────────────────────────────────────────────────────────
@@ -1485,6 +1802,43 @@ const VP_PATHWAYS_DATA = {
 
 // ── ENTRY POINT ────────────────────────────────────────────────────────────
 window.enterPathwaysMode = function() {
+  const target = vpAssessmentTarget;
+  if (!target) { vpGoHome(); return; }   // already saved: never treat a repeat as a new person
+  const before      = JSON.stringify(vpBuildSaveData());
+  const wasLoggedIn = vpIsLoggedIn;
+  let base = null;
+  let backupRaw;                       // undefined = leave the backup slot alone
+
+  // Look at storage again: another tab may have changed it since the first question
+  if (target.kind !== 'refine') {
+    const current = vpCurrentProfile();
+    let leaving   = current;
+    if (target.kind === 'retake') {
+      const start = vpReadSave(target.baseRaw);
+      // firstUse identifies a profile. Old saves may lack it, and two blanks are not a match
+      const same  = current.status === 'ok' && (current.raw === target.baseRaw ||
+        (!!start.data.firstUse && current.data.firstUse === start.data.firstUse));
+      base = same ? current.data : start.data;
+      if (same) leaving = vpReadSave(null);   // same profile, updated in place
+    }
+    // A backup identical to the text being retaken is not lost: it is what gets saved
+    const plan = vpPlanBackup(leaving, target.baseRaw);
+    if (plan.conflict && plan.conflict.raw !== target.replaceBackup) {
+      vpShowBackupConflict(plan.conflict, leaving, true);
+      return;
+    }
+    backupRaw = plan.backupRaw;
+  }
+
+  if (target.kind === 'new') vpResetProfile();
+  if (target.kind === 'retake') {
+    vpApplyData(base);
+    vpSnapshotScores();                // keep the old scores in the history
+    vpUpdateStreak(false);             // a retake is a visit; saved in the one write below
+  }
+  // A Refine's typed name only fills a blank: another tab may have opened a named profile
+  if (target.name && (target.kind !== 'refine' || !vpUserName)) vpUserName = target.name;
+
   const scores = window.vpAssessmentScores || {};
   vpSkillsData.forEach(skill => {
     if (scores[skill.section] !== undefined) {
@@ -1494,22 +1848,25 @@ window.enterPathwaysMode = function() {
   });
   if (window.vpAssessmentIsQuick) {
     vpEstimatedDomains = vpSkillsData.filter(s => s.completed).map(s => s.section);
-    window.vpAssessmentIsQuick = false;
   } else if (window.vpRefineSection) {
     vpEstimatedDomains = vpEstimatedDomains.filter(d => d !== window.vpRefineSection);
-    window.vpRefineSection = null;
   } else {
     vpEstimatedDomains = [];
   }
   vpIsLoggedIn = true;
   if (!vpFirstUse) vpFirstUse = new Date().toISOString();
   vpSnapshotScores();
-  vpSaveToLocal();
-  const heading = document.getElementById('page-heading');
-  if (heading) heading.textContent = vpUserName ? `Welcome, ${vpUserName}! Alleluia!` : 'Pilgrim Pace — Your Pathways. Alleluia!';
-  renderPathwaysNav();
-  attachSidebarStatusBar();
-  vpGoHome();
+
+  if (!vpWriteSlots(JSON.stringify(vpBuildSaveData()), backupRaw)) {
+    vpApplyData(JSON.parse(before));
+    vpIsLoggedIn = wasLoggedIn;
+    vpShowSaveFailed('showResults()', 'Back to your results');
+    return;
+  }
+  window.vpAssessmentIsQuick = false;
+  window.vpRefineSection     = null;
+  vpAssessmentTarget         = null;
+  vpEnterHome();
 };
 
 // ── LEFT SIDEBAR ────────────────────────────────────────────────────────────
@@ -1789,7 +2146,7 @@ window.renderSkillTracker = function renderSkillTracker() {
 
   let saveLabel = '';
   try {
-    const raw = localStorage.getItem('victoryPages_v1');
+    const raw = localStorage.getItem(VP_SAVE_KEY);
     if (raw) {
       const d = JSON.parse(raw);
       if (d.savedAt) saveLabel = new Date(d.savedAt).toLocaleDateString();
@@ -1930,6 +2287,11 @@ window.renderSkillTracker = function renderSkillTracker() {
             onmouseleave="var s=document.getElementById('sidebar-desc');if(s)s.innerHTML='Click a section below';var sb=document.getElementById('sidebar-status');if(sb)sb.classList.remove('has-desc');">Ask Claude</label>
           <span id="vp-save-label" style="color:#555;">${saveLabel ? 'Saved ' + saveLabel : ''}</span>
         </div>
+        <div style="${fs}margin-top:8px;width:0;min-width:100%;overflow-wrap:anywhere;">
+          <div style="margin-bottom:4px;">Open now: ${vpOwnerText({ userName: vpUserName })}</div>
+          <label class="link-button" style="cursor:pointer;"${VP_FILE_KEYS}>Load a saved file<input type="file" accept=".json" style="display:none;" onchange="vpImportFromFile(event)"></label>
+          ${vpBackupLine()}
+        </div>
       </div>
       <div style="font-size:0.78em;max-width:300px;padding-top:22px;padding-left:70px;">
         <div style="font-weight:bold;margin-bottom:8px;font-size:1.05em;">${tierLabel}</div>
@@ -1945,7 +2307,7 @@ window.renderSkillTracker = function renderSkillTracker() {
 window.vpSaveAndConfirm = function() {
   vpSaveToLocal();
 
-  const raw = localStorage.getItem('victoryPages_v1');
+  const raw = localStorage.getItem(VP_SAVE_KEY);
   if (raw) {
     const blob = new Blob([raw], { type: 'application/json' });
     const url  = URL.createObjectURL(blob);

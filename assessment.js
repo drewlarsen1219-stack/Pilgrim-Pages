@@ -662,6 +662,8 @@ let currentQuestionIndex = 0;
 let userAnswers = {};
 let assessmentMode  = 'full';  // 'full' | 'quick' | 'refine'
 let vpRefineSection = null;
+let vpPendingTarget    = null;   // what the start screen on display will start
+let vpAssessmentTarget = null;   // whose profile the running assessment will update
 
 
 // === SKIP LOGIC ===
@@ -703,50 +705,33 @@ function retreatTo(idx) {
 
 window.vpStartAssessment = function(mode) {
   const input = document.getElementById('vp-name-input');
-  const name = input ? input.value.trim() : '';
-  window.vpUserName = name;
-  assessmentMode = mode || 'full';
-  currentQuestionIndex = 0;
+  vpAssessmentTarget = { ...(vpPendingTarget || { kind: 'new' }), name: input ? input.value.trim() : '' };
+  assessmentMode  = mode || 'full';
+  vpRefineSection = null;
   userAnswers = {};
   currentQuestionIndex = advanceTo(0);
   renderQuestion();
 };
 
-window.startDomainRefinement = function(sectionName) {
+window.startDomainRefinement = function(sectionName, name = '') {
+  vpAssessmentTarget = { kind: 'refine', name };
   assessmentMode  = 'refine';
   vpRefineSection = sectionName;
-  currentQuestionIndex = 0;
+  userAnswers = {};
   currentQuestionIndex = advanceTo(0);
   renderQuestion();
 };
 
+// Restart (results) and Start Over (Load Failed)
+function restartAssessment() {
+  if (assessmentMode === 'refine') startDomainRefinement(vpRefineSection, vpAssessmentTarget.name);
+  else showContent('pathfinder');
+}
+
 window.showContent = function showContent(section) {
   const pane = document.getElementById('display-pane');
   if (section === 'pathfinder') {
-    pane.innerHTML = `
-      <div class="assessment-container">
-        <p><strong>Pathfinder Assessment</strong></p>
-        <p>Before we begin, what is your name?</p>
-        <hr>
-        <input id="vp-name-input" type="text" placeholder="Your name"
-          style="font-family:inherit;font-size:0.9em;padding:4px 8px;border:1px dotted #808080;background:#d4d0c8;width:200px;box-sizing:border-box;"
-          onkeydown="if(event.key==='Enter')window.vpStartAssessment('quick')">
-        <div style="margin-top:14px;">
-          <div style="font-size:0.82em;color:#555;margin-bottom:8px;">Choose your path:</div>
-          <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap;">
-            <label class="link-button" style="cursor:pointer;white-space:nowrap;" onclick="window.vpStartAssessment('quick')">Quick Scan &rarr;</label>
-            <span style="font-size:0.82em;color:#555;">~15 min &mdash; Estimated scores, refine any domain later</span>
-          </div>
-          <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;">
-            <label class="link-button" style="cursor:pointer;white-space:nowrap;" onclick="window.vpStartAssessment('full')">Full Assessment &rarr;</label>
-            <span style="font-size:0.82em;color:#555;">~45 min &mdash; Accurate scores, complete picture</span>
-          </div>
-        </div>
-      </div>`;
-    setTimeout(function() {
-      const input = document.getElementById('vp-name-input');
-      if (input) input.focus();
-    }, 50);
+    openNewUser();
   } else if (section === 'about') {
     pane.innerHTML = `
       <div class="assessment-container">
@@ -797,6 +782,132 @@ window.showContent = function showContent(section) {
       </div>`;
   }
 };
+
+
+// === NEW USER ===
+
+// The second click of a double-click lands on the next screen, so it is ignored
+function pathChoice(action, label, note) {
+  return `
+    <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap;">
+      <a href="javascript:void(0)" class="link-button" style="overflow-wrap:anywhere;" onclick="if(event.detail<2){${action}}">${label}</a>
+      <span style="font-size:0.82em;color:#555;">${note}</span>
+    </div>`;
+}
+
+function openNewUser() {
+  const current = vpCurrentProfile();
+  if (current.status === 'none') { showStartScreen({ kind: 'new' }); return; }
+  const pane = document.getElementById('display-pane');
+
+  if (current.status === 'corrupt') {
+    const backup = vpPeekSave(VP_BACKUP_KEY);
+    const hasCopy = backup.status === 'ok';
+    pane.innerHTML = `
+      <div class="assessment-container">
+        <p><strong>The saved progress in this browser can't be read</strong></p>
+        <p>${hasCopy ? 'A new assessment will replace it when you finish. Download it first if you want to keep it.'
+                     : 'If you start a new assessment, it is set aside, not erased.'}</p>
+        <hr>
+        ${hasCopy ? pathChoice('vpAskSwitch()', 'Switch to the earlier copy', `${vpOwnerText(backup.data)}${vpSavedText(backup.data)}`) : ''}
+        ${pathChoice('vpDownloadUnreadable()', 'Download it', 'Keep the damaged save as a file')}
+        ${pathChoice("showStartScreen({ kind: 'new' })", 'Start a new assessment &rarr;', 'Nothing changes until you finish')}
+      </div>`;
+    return;
+  }
+
+  const name = typeof current.data.userName === 'string' ? vpEscape(current.data.userName.trim()) : '';
+  pane.innerHTML = `
+    <div class="assessment-container">
+      <p><strong>This browser already has saved progress</strong></p>
+      <p>${name ? `It belongs to ${name}` : 'It has no name on it'}${vpSavedText(current.data)}. What would you like to do?</p>
+      <hr>
+      ${pathChoice('continueSaved()', name ? `Continue as ${name}` : 'Continue with it', 'Open your pathways where you left off')}
+      ${pathChoice('startRetake()', 'Retake, keep my progress', 'New scores. Your completed pathways, ticked tasks and reflections stay')}
+      ${pathChoice('startSomeoneElse()', "I'm someone else", 'Start fresh. The progress here is kept as an earlier copy')}
+    </div>`;
+}
+
+function continueSaved() {
+  if (vpPeekSave(VP_SAVE_KEY).status === 'ok') vpLoadExistingUser();
+  else if (vpIsLoggedIn) vpEnterHome();
+  else openNewUser();
+}
+
+function startRetake() {
+  const current = vpCurrentProfile();
+  if (current.status !== 'ok') { openNewUser(); return; }
+  showStartScreen({ kind: 'retake', baseRaw: current.raw });
+}
+
+function startSomeoneElse() {
+  const current = vpCurrentProfile();
+  const plan = vpPlanBackup(current);
+  if (plan.conflict) vpShowBackupConflict(plan.conflict, current, false);
+  else showStartScreen({ kind: 'new' });
+}
+
+let vpStartShownAt = 0;
+
+// Enter still held, or pressed twice, on the screen before must not start a Quick Scan here
+function startOnEnter(event) {
+  if (event.key !== 'Enter' || event.repeat || Date.now() - vpStartShownAt < 500) return;
+  window.vpStartAssessment('quick');
+}
+
+function showStartScreen(target) {
+  vpPendingTarget = target;
+  vpStartShownAt  = Date.now();
+  const retake  = target.kind === 'retake';
+  const saved   = retake ? vpReadSave(target.baseRaw).data : null;
+  const hasName = retake && typeof saved.userName === 'string' && saved.userName.trim() !== '';
+  const intro = retake
+    ? `<p>Your new scores will replace your current ones. Completed pathways stay completed and can't be earned again. Your ticked tasks and reflections stay too.</p>`
+    : '';
+  const download = retake
+    ? `<p>To be able to go back to your current scores, download a copy first.
+         <a href="javascript:void(0)" class="link-button" onclick="if(event.detail<2)vpDownloadCurrent()">Download my progress</a>
+         <span id="vp-download-note" role="status"></span></p>`
+    : '';
+  const later = vpCurrentProfile().status === 'none' ? '' :
+    '<p>Nothing changes until you finish and click <strong>Continue</strong>.</p>';
+  const nameBox = hasName
+    ? `<p>Retaking as <strong>${vpEscape(saved.userName.trim())}</strong>.</p>`
+    : `<p>Before we begin, what is your name?</p>
+       <hr>
+       <input id="vp-name-input" type="text" placeholder="Your name"
+         style="font-family:inherit;font-size:0.9em;padding:4px 8px;border:1px dotted #808080;background:#d4d0c8;width:200px;box-sizing:border-box;"
+         onkeydown="${retake ? '' : 'startOnEnter(event)'}">`;
+  const back = later &&
+    `<hr><a href="javascript:void(0)" class="link-button" onclick="showContent('pathfinder')">&#8592; Back</a>`;
+  document.getElementById('display-pane').innerHTML = `
+    <div class="assessment-container">
+      <p><strong>Pathfinder Assessment</strong></p>
+      ${intro}${download}${later}${nameBox}
+      <div style="margin-top:14px;">
+        <div style="font-size:0.82em;color:#555;margin-bottom:8px;">Choose your path:</div>
+        ${pathChoice("window.vpStartAssessment('quick')", 'Quick Scan &rarr;', retake
+          ? '~15 min &mdash; Replaces all your scores with estimates, refine any domain later'
+          : '~15 min &mdash; Estimated scores, refine any domain later')}
+        ${pathChoice("window.vpStartAssessment('full')", 'Full Assessment &rarr;', '~45 min &mdash; Accurate scores, complete picture')}
+      </div>
+      ${back}
+    </div>`;
+  setTimeout(function() {
+    const input = document.getElementById('vp-name-input');
+    if (input) input.focus();
+  }, 50);
+}
+
+// One line for the results and file-loaded screens, so the wrong person's scores aren't replaced
+function targetLine() {
+  const t = vpAssessmentTarget;
+  if (!t) return '';
+  if (t.kind === 'refine') return `This Refine updates ${vpOwnerText({ userName: vpUserName || t.name })}.`;
+  if (t.kind === 'retake') return `These answers update ${vpOwnerText(vpReadSave(t.baseRaw).data)}.`;
+  if (vpCurrentProfile().status !== 'ok') return '';
+  return `These answers start a new profile${t.name ? ` for ${vpEscape(t.name)}` : ''} and keep ${vpOwnerText(vpCurrentProfile().data)} as the earlier copy.`;
+}
 
 
 // === RENDER QUESTION ===
@@ -893,8 +1004,10 @@ function prevQuestion() {
 
 function saveProgress() {
   const saveData = {
-    version: 2,
+    version: 3,
     savedAt: new Date().toISOString(),
+    assessmentMode: assessmentMode,
+    refineSection: assessmentMode === 'refine' ? vpRefineSection : null,
     currentQuestionIndex: currentQuestionIndex,
     userAnswers: userAnswers
   };
@@ -907,13 +1020,20 @@ function saveProgress() {
   a.click();
   URL.revokeObjectURL(url);
 
+  // With a save in this browser, New User asks a question first
+  const choice = vpAssessmentTarget.kind === 'retake' ? 'choose <strong>Retake, keep my progress</strong>, '
+    : vpCurrentProfile().status === 'ok' ? "choose <strong>I'm someone else</strong>, " : '';
+  const returnSteps = assessmentMode === 'refine'
+    ? `When you return, open <strong>Pathways &gt; Existing User</strong> in the menu, open <strong>Resources &gt; Skills</strong>, click <strong>Refine</strong> next to ${vpRefineSection}, then use <strong>Load</strong> to continue.`
+    : `When you return, open <strong>Pathways &gt; New User</strong> in the menu, ${choice}start the assessment, then use <strong>Load</strong> to continue.`;
+
   const pane = document.getElementById('display-pane');
   pane.innerHTML = `
     <div class="assessment-container">
       <h3>Progress Saved</h3>
       <hr>
       <p>Your progress file has been downloaded as <strong>pathfinder-progress.json</strong>.</p>
-      <p>When you return, click <strong>New User</strong> in the menu, then use <strong>Load</strong> to continue.</p>
+      <p>${returnSteps}</p>
       <hr>
       <label class="link-button" style="cursor:pointer;" onclick="resumeFromSave()">&#8592; Return to Assessment</label>
     </div>
@@ -924,23 +1044,65 @@ function resumeFromSave() {
   renderQuestion();
 }
 
+// Save files made before version 3 don't say which kind of assessment they came
+// from. If a question the current mode would already have asked has no answer,
+// the file came from another kind, and finishing it here would score those as 0.
+function hasUnansweredBefore(idx) {
+  return assessmentData.slice(0, idx).some(q =>
+    !shouldSkipForTier(q) && !shouldSkip(q) && userAnswers[q.id] === undefined);
+}
+
 function loadProgress(event) {
   const file = event.target.files[0];
   if (!file) return;
 
+  const before = { currentQuestionIndex, userAnswers, assessmentMode, vpRefineSection, vpAssessmentTarget };
   const reader = new FileReader();
   reader.onload = function(e) {
     try {
       const saveData = JSON.parse(e.target.result);
-      if (typeof saveData.currentQuestionIndex !== 'number' || typeof saveData.userAnswers !== 'object') {
+      if (!saveData || typeof saveData.currentQuestionIndex !== 'number' || !saveData.userAnswers || typeof saveData.userAnswers !== 'object') {
         throw new Error('Invalid save file format.');
       }
       if (saveData.currentQuestionIndex < 0 || saveData.currentQuestionIndex >= assessmentData.length) {
         throw new Error('Save file question index is out of range.');
       }
 
+      const mode = saveData.assessmentMode;
+      if (mode !== undefined && !['full', 'quick', 'refine'].includes(mode)) {
+        throw new Error('Unknown assessment type.');
+      }
+      // Switching a Refine to a whole assessment would replace every domain's score
+      if (assessmentMode === 'refine' && mode !== undefined && mode !== 'refine') {
+        throw new Error(`This file is from a ${mode === 'quick' ? 'Quick Scan' : 'Full Assessment'}, not a Refine.`);
+      }
+      if (mode === 'refine') {
+        if (!assessmentData.some(d => d.section === saveData.refineSection)) {
+          throw new Error('Unknown domain.');
+        }
+        if (assessmentMode !== 'refine' && vpAssessmentTarget.kind === 'new' && vpCurrentProfile().status === 'ok') {
+          throw new Error(`This file is a ${saveData.refineSection} Refine, which updates scores that are already saved, and you are starting a new profile. To use it, open Pathways > New User, choose Retake, keep my progress, start the assessment, and Load this file again.`);
+        }
+        // A Refine updates one domain of an existing profile, so that profile has
+        // to be loaded first or the other domains would be saved as 0
+        if (!vpIsLoggedIn) {
+          if (!vpLoadFromLocal()) {
+            throw new Error(`This file is a ${saveData.refineSection} Refine, and your saved scores are not in this browser. Open Pathways > Existing User in the menu and load vp_export.json, then open Resources > Skills, click Refine next to ${saveData.refineSection}, and Load this file again.`);
+          }
+          vpSnapshotScores();
+          vpUpdateStreak();
+        }
+      }
+
       currentQuestionIndex = saveData.currentQuestionIndex;
       userAnswers = saveData.userAnswers;
+      if (mode !== undefined) {
+        assessmentMode  = mode;
+        vpRefineSection = mode === 'refine' ? saveData.refineSection : null;
+        if (mode === 'refine') vpAssessmentTarget = { kind: 'refine', name: vpAssessmentTarget.name };
+      } else if (hasUnansweredBefore(currentQuestionIndex)) {
+        throw new Error('This older save file does not match the assessment you started.');
+      }
 
       const savedDate = saveData.savedAt ? new Date(saveData.savedAt).toLocaleDateString() : 'unknown date';
       const progress = Math.round((currentQuestionIndex / assessmentData.length) * 100);
@@ -950,21 +1112,24 @@ function loadProgress(event) {
         <div class="assessment-container">
           <h3>Save File Loaded</h3>
           <hr>
-          <p>Restored progress from <strong>${savedDate}</strong>.</p>
+          <p>Restored progress from <strong>${savedDate}</strong>. ${targetLine()}</p>
           <p>You are at question <strong>${currentQuestionIndex + 1}</strong> of ${assessmentData.length} &mdash; ${progress}% complete.</p>
           <hr>
           <label class="link-button" style="cursor:pointer;" onclick="renderQuestion()">&#9658; Continue Assessment</label>
         </div>
       `;
     } catch (err) {
+      ({ currentQuestionIndex, userAnswers, assessmentMode, vpRefineSection, vpAssessmentTarget } = before);
       const pane = document.getElementById('display-pane');
       pane.innerHTML = `
         <div class="assessment-container">
           <h3>Load Failed</h3>
           <hr>
-          <p>Could not read the save file: <em>${err.message}</em></p>
+          <p>Could not read the save file: <em>${vpEscape(err.message)}</em></p>
           <hr>
-          <label class="link-button" style="cursor:pointer;" onclick="showContent('pathfinder')">Start Over</label>
+          <label class="link-button" style="cursor:pointer;" onclick="renderQuestion()">&#8592; Return to Assessment</label>
+          &nbsp;
+          <label class="link-button" style="cursor:pointer;" onclick="restartAssessment()">Start Over</label>
         </div>
       `;
     }
@@ -1041,29 +1206,29 @@ function showResults() {
     if (score === undefined) return '';
     const est = isQuick ? ' <span style="font-size:0.8em;color:#888;">(est.)</span>' : '';
     return `
-      <div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dotted #808080;">
+      <div style="display:flex;justify-content:space-between;padding:1px 0;border-bottom:1px dotted #808080;">
         <span>${name}${est}</span><span style="color:darkred;font-weight:bold;">${score}/100</span>
       </div>`;
   }).join('');
 
   const heading = isRefine ? `${vpRefineSection} Refined` : 'Assessment Complete';
   const subtext  = isQuick
-    ? 'Scores are estimated from a quick pass. Refine any domain from Your Pathways for a full score.'
+    ? 'Scores are estimated from a quick pass. Refine any domain under Resources &gt; Skills for a full score.'
     : isRefine
-    ? `${vpRefineSection} score updated with the full question set.`
-    : 'Your scores have been recorded. Click <strong>Continue</strong> to view your Pathways.';
+    ? `${vpRefineSection} scored with the full question set. Click <strong>Continue</strong> to save it.`
+    : 'Click <strong>Continue</strong> to save these scores and see your Pathways.';
 
   pane.innerHTML = `
     <div class="assessment-container">
       <h3>${heading}</h3>
       <hr>
-      <p>${subtext}</p>
+      <p>${subtext} ${targetLine()}</p>
       <hr>
-      <div style="margin:10px 0;">${scoreRows}</div>
+      <div style="margin:5px 0;">${scoreRows}</div>
       <hr>
       <label class="link-button" style="cursor:pointer;" onclick="enterPathwaysMode()">Continue &rarr;</label>
       &nbsp;
-      <label class="link-button" style="cursor:pointer;" onclick="showContent('pathfinder')">Restart</label>
+      <label class="link-button" style="cursor:pointer;" onclick="restartAssessment()">Restart</label>
     </div>
   `;
 }
