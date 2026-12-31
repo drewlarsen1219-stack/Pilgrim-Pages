@@ -476,7 +476,7 @@ const VP_MILESTONE_DATA = {
   25:  { label: 'First Quarter',    body: 'Getting to 25 is harder than it looks. You built something real here.', scripture: 'He who began a good work in you will bring it to completion.', ref: 'Philippians 1:6' },
   50:  { label: 'Halfway',          body: 'Halfway is where most people stop. You didn\'t. Keep going.', scripture: 'Let us not grow weary of doing good, for in due season we will reap.', ref: 'Galatians 6:9' },
   75:  { label: 'Three Quarters',   body: 'You\'re in rare territory now. Finish what you started.', scripture: 'I press on toward the goal for the prize of the upward call of God in Christ Jesus.', ref: 'Philippians 3:14' },
-  100: { label: 'Domain Complete',  body: 'This is what sustained faithfulness produces. This domain is fully cultivated.', scripture: 'Well done, good and faithful servant. You have been faithful over a little; I will set you over much.', ref: 'Matthew 25:21' },
+  100: { label: 'Score of 100',     body: 'Your score here is 100. Thank God for His help, and use what you have learned to serve your neighbor.', scripture: 'As each has received a gift, use it to serve one another, as good stewards of God\'s varied grace.', ref: '1 Peter 4:10' },
 };
 
 window.vpSaveReflection = function() {
@@ -647,7 +647,7 @@ const VP_PATHWAYS_DATA = {
       tasks: [
         { id: 'bnf_1', text: 'Eliminate one category of poor nutrition for 21 days — choose: fast food, sugary drinks, daily processed snacks, or alcohol',
           guidance: {
-            howTo: ['Pick the single worst offender in your diet','Define "elimination" clearly — not reduction, elimination','Remove it from your home so the decision does not have to be made under temptation','Plan what you will eat or drink instead before you get hungry'],
+            howTo: ['If you drink heavily or every day, do not stop all at once. Talk to a doctor first, because sudden withdrawal can be dangerous.','Pick the single worst offender in your diet','Define "elimination" clearly — not reduction, elimination (if you drink heavily, follow your doctor\'s plan instead)','Remove it from your home so the decision does not have to be made under temptation','Plan what you will eat or drink instead before you get hungry'],
             recommendations: ['Removing one thing at a time beats a full diet overhaul — consistency matters more than ambition','Environment beats willpower: if it is not in the house, you will not eat it','Tell one person for accountability'],
             commonErrors: ['Choosing too easy a target — pick the habit that actually needs to go','Substituting one bad habit for another (replacing soda with fruit juice)','Treating a single slip as a failure and quitting'],
             sources: ['Pollan, M. "In Defense of Food"','1 Corinthians 10:31','Huberman Lab — Nutrition protocols'] } },
@@ -668,14 +668,14 @@ const VP_PATHWAYS_DATA = {
       tasks: [
         { id: 'bpb_1', text: 'Complete a physical baseline test and record every result honestly',
           guidance: {
-            howTo: ['Test in one session: max pushups, max bodyweight squats, 1-mile walk/run time, plank hold time, toe touch (yes or no)','Record every number — do not skip the exercises you are weakest at','Schedule a retest in exactly 8 weeks','Take a photo if you want a visual record'],
+            howTo: ['Stop if you have chest pain, dizziness or trouble breathing, and get medical help. If you have a health condition or have not exercised in a while, ask your doctor first.','Test in one session: max pushups, max bodyweight squats, 1-mile walk/run time, plank hold time, toe touch (yes or no)','Record every number — do not skip the exercises you are weakest at','Schedule a retest in exactly 8 weeks','Take a photo if you want a visual record'],
             recommendations: ['Numbers you do not record cannot show improvement','The baseline is not a judgment — it is a starting point','Weakness in a category is information, not shame'],
             commonErrors: ['Skipping exercises you struggle with — those are the most important to measure','Rounding up numbers to feel better','Not scheduling the retest date immediately'],
             sources: ['1 Timothy 4:7-8','Rippetoe, M. "Starting Strength"'] } },
         { id: 'bpb_2', text: 'Follow a simple progressive 8-week strength plan and retest at the end',
           guidance: {
-            howTo: ['3 days per week, full body: pushups, squats, hip hinges, rows','Add 1 rep or slightly more difficulty each session — small progressive overload','Log every session: exercise, sets, reps','Retest baseline numbers at week 8 and compare'],
-            recommendations: ['Progression is what turns exercise into training — doing the same thing every week produces no results','3 days per week is enough for significant beginner gains','Log before you leave the session — memory is unreliable'],
+            howTo: ['Stop if you have chest pain, dizziness or trouble breathing, and get medical help. If you have a health condition or have not exercised in a while, ask your doctor first.','3 days per week, full body: pushups, squats, hip hinges, rows','Add 1 rep or slightly more difficulty each session — small progressive overload','Log every session: exercise, sets, reps','Retest baseline numbers at week 8 and compare'],
+            recommendations: ['Progression is what turns exercise into training — if you do the same thing every week, progress slows','3 days per week is enough for significant beginner gains','Log before you leave the session — memory is unreliable'],
             commonErrors: ['Changing programs before 8 weeks — consistency beats variety','Skipping progressive overload and just "working out"','Missing sessions and not making them up'],
             sources: ['Rippetoe, M. "Starting Strength"','Ratey, J. "Spark" (2008)','1 Timothy 4:7-8'] } }
       ]
@@ -701,7 +701,7 @@ const VP_PATHWAYS_DATA = {
           guidance: {
             howTo: ['Keep a small notebook next to your reading spot','After each session, write the main idea in your own words','Do not copy — paraphrase to force comprehension'],
             recommendations: ['Do not skip this even if the summary is short','Review past summaries weekly to reinforce retention'],
-            commonErrors: ['Skipping the summary because it feels tedious — it doubles retention','Copying quotes instead of summarizing in your own words'],
+            commonErrors: ['Skipping the summary because it feels tedious','Copying quotes instead of summarizing in your own words'],
             sources: ['Brown, P. "Make It Stick" (2014)'] } }
       ]
     },
@@ -736,7 +736,7 @@ const VP_PATHWAYS_DATA = {
         { id: 'mtl_1', text: 'Identify your 3 most frequent destructive thought patterns and write the actual recurring sentence, not the category',
           guidance: {
             howTo: ['For one week, notice thoughts that produce anxiety, anger, lust, envy, or despair','Write the specific thought — not "anxiety" but "I am going to fail and everyone will see it"','Identify what triggers each thought','Ask of each: Is this true? Is it useful? Does it align with Philippians 4:8?'],
-            recommendations: ['You cannot fight what you have not named','Most destructive patterns repeat daily — they will not be hard to find','Bring them into the light honestly — God already knows them'],
+            recommendations: ['You cannot fight what you have not named','Most destructive patterns repeat daily — they will not be hard to find','Bring them into the light honestly — God already knows them','If your thoughts are heavy or do not let up, please talk to your pastor or a doctor — you do not have to carry them alone. If you think about hurting yourself, call or text 988 (US) right away, or call 911 if you are in danger now'],
             commonErrors: ['Writing vague categories instead of the specific recurring sentence','Judging yourself for having the thought instead of analyzing it','Stopping at one pattern when there are usually three or four'],
             sources: ['2 Corinthians 10:5','Philippians 4:8','Powlison, D. "Seeing with New Eyes"'] },
           alt: { text: 'Once a day for 5 days, write down one thought that troubled you and one true sentence from Scripture that answers it',
@@ -768,8 +768,8 @@ const VP_PATHWAYS_DATA = {
             sources: ['Brown, P. "Make It Stick"','Adler, M. "How to Read a Book"','Proverbs 18:15'] } },
         { id: 'mkr_2', text: 'Review your book summaries monthly and identify one insight to put into practice that month',
           guidance: {
-            howTo: ['Set a monthly recurring reminder — first of the month works well','Read through all summaries in 15-20 minutes','Pick the one insight most relevant to your current season','Write specifically how you will apply it in the next 30 days'],
-            recommendations: ['The review converts short-term memory to long-term — re-reading once a month triples retention','The best insight to apply is the most relevant one now, not the most intellectually interesting','After applying it, note in your summary how it worked'],
+            howTo: ['Set a monthly recurring reminder — first of the month works well','Recall each book\'s main idea first, then read the summary.','Pick the one insight most relevant to your current season','Write specifically how you will apply it in the next 30 days'],
+            recommendations: ['Before you reread a summary, try to recall it from memory. Then check what you missed.','The best insight to apply is the most relevant one now, not the most intellectually interesting','After applying it, note in your summary how it worked'],
             commonErrors: ['Never reviewing — the summaries become an archive instead of a tool','Choosing too many insights to apply at once — one is enough','Picking insights that require no behavior change'],
             sources: ['Brown, P. "Make It Stick" — spaced repetition','Newport, C. "Deep Work"','Proverbs 18:15'] } }
       ]
@@ -808,13 +808,13 @@ const VP_PATHWAYS_DATA = {
       tasks: [
         { id: 'hcr_1', text: 'Identify one unresolved conflict or unforgiveness and write it down honestly',
           guidance: {
-            howTo: ['Find a quiet place with no interruptions','Write the name of the person and what happened','Write how it affected you — be honest, not performative','Write what you have done or not done in response'],
-            recommendations: ['Do not share this with anyone yet — this is for clarity','Include conflicts where you are also at fault'],
+            howTo: ['If this person has abused you or you feel unsafe, do not contact them alone. Forgiving does not mean going back into danger. Talk to your pastor or call 1-800-799-7233.','Find a quiet place with no interruptions','Write the name of the person and what happened','Write how it affected you — be honest, not performative','Write what you have done or not done in response'],
+            recommendations: ['You do not have to share this yet.','Include conflicts where you are also at fault'],
             commonErrors: ['Minimizing to avoid discomfort','Only writing about the other person\'s fault'],
             sources: ['Powlison, D. "Good and Angry" (2016)','Matthew 18:15-17'] } },
         { id: 'hcr_2', text: 'Take one concrete step toward resolution — apologize, reach out, or forgive in prayer',
           guidance: {
-            howTo: ['Choose the lowest-friction first step','If you owe an apology: say it without conditions or justifications','If reconciliation is not possible: pray for the person by name for 7 days'],
+            howTo: ['If this person has abused you or you feel unsafe, do not contact them alone. Forgiving does not mean going back into danger. Talk to your pastor or call 1-800-799-7233.','Choose the lowest-friction first step','If you owe an apology: say it without conditions or justifications','If reconciliation is not possible: pray for the person by name for 7 days'],
             recommendations: ['Do not wait for the other person to go first','A letter or email is acceptable if in-person is not possible'],
             commonErrors: ['A non-apology apology: "I\'m sorry if you felt..."','Waiting for a "good time" indefinitely'],
             sources: ['Romans 12:18-21','Sande, K. "The Peacemaker"'] } }
@@ -851,7 +851,7 @@ const VP_PATHWAYS_DATA = {
         { id: 'hes_1', text: 'Keep a one-week emotion journal — three times daily write what you felt, what triggered it, and what you did in response',
           guidance: {
             howTo: ['Three times per day (morning, midday, evening) spend 3 minutes writing','What am I feeling right now? What triggered it? What did I do or want to do in response?','Use specific emotion words — not "bad" but "frustrated," "ashamed," "anxious," "lonely," "overlooked"','Do this for 7 consecutive days without skipping'],
-            recommendations: ['Most people can name 3-4 emotions; the full vocabulary has 30+ — specificity reveals what vagueness hides','The trigger matters as much as the feeling: the same event does not produce the same emotion in everyone','Patterns across 7 days tell you far more than any single entry'],
+            recommendations: ['Most people can name 3-4 emotions; the full vocabulary has 30+ — specificity reveals what vagueness hides','The trigger matters as much as the feeling: the same event does not produce the same emotion in everyone','Patterns across 7 days tell you far more than any single entry','If your thoughts are heavy or do not let up, please talk to your pastor or a doctor — you do not have to carry them alone. If you think about hurting yourself, call or text 988 (US) right away, or call 911 if you are in danger now'],
             commonErrors: ['Writing what you think you should feel instead of what you actually feel','Skipping entries when the emotions are unpleasant — those entries are the most important','Writing "fine" or "okay" — these are not emotions'],
             sources: ['Proverbs 16:32','Proverbs 4:23','Powlison, D. "Good and Angry"'] } },
         { id: 'hes_2', text: 'Identify your primary reactive emotion and write a specific plan for responding differently when it is triggered',
@@ -902,9 +902,9 @@ const VP_PATHWAYS_DATA = {
             sources: ['Family Handyman — Home maintenance checklist'] } },
         { id: 'hhc_2', text: 'Fix or address the top 2 items on your maintenance list',
           guidance: {
-            howTo: ['Pick the two most urgent or impactful items','Research the fix: YouTube is sufficient for most basic repairs','Gather tools and materials before starting','Complete both fixes within one week'],
+            howTo: ['Leave gas, wiring inside walls or the electrical panel, and roof work to a licensed professional. If you smell gas, leave and call the gas company or 911 from outside.','Pick the two most urgent or impactful items','Research the fix: YouTube is sufficient for most basic repairs','Gather tools and materials before starting','Complete both fixes within one week'],
             recommendations: ['Ask a knowledgeable friend or neighbor if needed','Document what you did for future reference'],
-            commonErrors: ['Hiring out things you can learn to do yourself','Buying tools for a single task — borrow first'],
+            commonErrors: ['Hiring out things you can learn to safely do yourself','Buying tools for a single task — borrow first'],
             sources: ['Proverbs 27:23'] } }
       ]
     },
@@ -1006,7 +1006,7 @@ const VP_PATHWAYS_DATA = {
         { id: 'fgf_1', text: 'Set a specific giving percentage and give it before paying any other bill for 3 consecutive months',
           guidance: {
             howTo: ['Decide your giving percentage — start with 10% if uncertain, start with 2% if that is what you can commit to honestly','Give on the day income arrives, before any other bill is paid','Give to your local church first, then other causes','Track giving as line 1 of your budget every month — not line 12'],
-            recommendations: ['Giving first is a faith decision, not a math decision — the math never seems to work until you do it','Automatic transfers on payday remove the temptation to spend first and give later','Start where you are: 2% given consistently beats 10% given sporadically and then abandoned'],
+            recommendations: ['Giving first is a faith decision, not a math decision. Decide the amount before the month begins. Giving does not earn God\'s favor or guarantee that money will work out.','Automatic transfers on payday remove the temptation to spend first and give later','Start where you are: 2% given consistently beats 10% given sporadically and then abandoned'],
             commonErrors: ['Giving what is left over — there is never anything left over','Treating giving as optional in lean months','Not giving to your local church at all — the congregation is your first obligation'],
             sources: ['Proverbs 3:9','Malachi 3:10','Ramsey, D. "The Total Money Makeover"'] } },
         { id: 'fgf_2', text: 'Research and give intentionally to one organization outside your church that aligns with your values',
@@ -1020,21 +1020,21 @@ const VP_PATHWAYS_DATA = {
     {
       id: 'finance_debt_elimination',
       title: 'Debt Assault',
-      description: 'Debt is a weight that compounds silently. The borrower is servant to the lender. This pathway builds a systematic plan to eliminate debt using the snowball method — smallest balance first for real momentum.',
+      description: 'Debt is a weight that compounds silently. The borrower is servant to the lender. This pathway builds a plan to pay off debt: list what you owe, choose which debt to pay off first, and keep going.',
       difficulty: 'Intermediate', scoreThreshold: 80, priority: 4, prerequisites: ['finance_emergency_fund'], reward: 15,
       scriptureText: 'The rich rules over the poor, and the borrower is the slave of the lender.', scriptureRef: 'Proverbs 22:7',
       tasks: [
-        { id: 'fde_1', text: 'List every debt you owe — creditor, balance, interest rate, minimum payment — sorted smallest to largest balance',
+        { id: 'fde_1', text: 'List every debt you owe — creditor, balance, interest rate, minimum payment — and choose which one to pay off first',
           guidance: {
-            howTo: ['Pull every statement: credit cards, car loans, student loans, medical bills, personal loans','List: creditor name, current balance, interest rate, minimum monthly payment','Sort by balance smallest to largest — ignore interest rate for now','Total all minimum payments — this is your debt floor each month'],
-            recommendations: ['Seeing every debt in one place is often uncomfortable — that discomfort is useful','Smallest balance first seems counterintuitive but builds momentum that keeps people going','Do not include your mortgage in the snowball'],
-            commonErrors: ['Hiding a debt from yourself or a spouse — every debt goes on the list','Sorting by interest rate instead of balance (mathematically optimal but people quit before it pays off)','Not tracking minimum payments — missing one damages credit and adds fees'],
-            sources: ['Proverbs 22:7','Ramsey, D. "The Total Money Makeover" — Baby Step 2','Luke 14:28'] } },
-        { id: 'fde_2', text: 'Make one extra payment toward your smallest debt this month — find the money by cutting or selling something',
+            howTo: ['Pull every statement: credit cards, car loans, student loans, medical bills, personal loans','List: creditor name, current balance, interest rate, minimum monthly payment','Choose one: highest interest first usually costs least; smallest balance first gives you a quicker win. Both work if you keep going.','Total all minimum payments — this is your debt floor each month'],
+            recommendations: ['Seeing every debt in one place is often uncomfortable — that discomfort is useful','If you cannot make the minimums, call your creditors and a nonprofit credit counselor (<a href="https://www.nfcc.org" target="_blank" rel="noopener">nfcc.org</a>). Ask about fees first.','Leave your mortgage out of this plan'],
+            commonErrors: ['Hiding a debt from yourself or a spouse — every debt goes on the list','Not tracking minimum payments — missing one damages credit and adds fees'],
+            sources: ['Proverbs 22:7','Ramsey, D. "The Total Money Makeover" — Baby Step 2','Luke 14:28','National Foundation for Credit Counseling — <a href="https://www.nfcc.org" target="_blank" rel="noopener">nfcc.org</a>','Consumer Financial Protection Bureau — <a href="https://www.consumerfinance.gov" target="_blank" rel="noopener">consumerfinance.gov</a>'] } },
+        { id: 'fde_2', text: 'Make one extra payment toward the debt you chose this month — find the money by cutting or selling something',
           guidance: {
-            howTo: ['Find extra dollars: cut one subscription, sell something unused, skip dining out for two weeks','Apply every extra dollar to the smallest debt only — pay minimums on everything else','Call the creditor and confirm extra payment is applied to principal, not next month\'s payment','Calculate the new payoff date at your current extra payment rate'],
-            recommendations: ['Any extra amount counts: $20 extra, $50 extra — the direction matters more than the size','Sell something you do not use to accelerate the first payoff and build psychological momentum','When the first debt is paid, redirect those payments entirely to the next — this is the snowball'],
-            commonErrors: ['Paying extra on the largest or highest-interest debt before the smallest is gone','Not finding any extra to pay — something can always be cut or sold for one month','Spending the freed-up money after a debt is paid instead of rolling it to the next debt'],
+            howTo: ['Find extra dollars: cut one subscription, sell something unused, skip dining out for two weeks','Apply every extra dollar to the debt you chose — pay minimums on everything else','Call the creditor and confirm extra payment is applied to principal, not next month\'s payment','Calculate the new payoff date at your current extra payment rate'],
+            recommendations: ['Any extra amount counts: $20 extra, $50 extra — the direction matters more than the size','Sell something you do not use to accelerate the first payoff and build psychological momentum','When the first debt is paid, redirect those payments entirely to the next'],
+            commonErrors: ['Splitting extra money between several debts instead of putting it on the one you chose','Giving up if there is nothing extra this month. Pay the minimums and look again next month.','Spending the freed-up money after a debt is paid instead of rolling it to the next debt'],
             sources: ['Ramsey, D. "The Total Money Makeover"','Proverbs 22:7','Romans 13:8'] } }
       ]
     }
@@ -1101,7 +1101,7 @@ const VP_PATHWAYS_DATA = {
           guidance: {
             howTo: ['Choose the passage most relevant to your current need or weakness','Each morning, pray it back slowly: "Lord, you are my shepherd — I claim this promise today..."','Personalize it: name your situation within the prayer','Do not rush — let each phrase settle before moving to the next'],
             recommendations: ['Praying Scripture is one of the oldest and most effective forms of prayer — you are using God\'s own words to address him','The passage you need most will sometimes be the one you resist praying most','After 30 days, choose another passage and repeat'],
-            commonErrors: ['Reciting without praying — words without address to God are just speech','Choosing a passage too vague or abstract to pray with personal application','Abandoning the practice before 30 days — the habit forms in the second and third week, not the first'],
+            commonErrors: ['Reciting without praying — words without address to God are just speech','Choosing a passage too vague or abstract to pray with personal application','Abandoning the practice before 30 days — habits often take longer than a month'],
             sources: ['Psalm 119:11','Bonhoeffer, D. "Psalms: The Prayer Book of the Bible"','Luther\'s Small Catechism — How to Pray the Lord\'s Prayer'] } }
       ]
     },
@@ -1112,15 +1112,15 @@ const VP_PATHWAYS_DATA = {
       difficulty: 'Intermediate', scoreThreshold: 80, priority: 4, prerequisites: ['vitality_daily_office'], reward: 12,
       scriptureText: 'When you fast, anoint your head and wash your face, that your fasting may not be seen by others but by your Father who is in secret.', scriptureRef: 'Matthew 6:17-18',
       tasks: [
-        { id: 'vf_1', text: 'Complete one 24-hour fast — water only — with dedicated prayer during each skipped meal',
+        { id: 'vf_1', text: 'Complete one fast with prayer: skip one meal, or fast up to 24 hours if it is safe for you',
           guidance: {
-            howTo: ['Choose a day with no significant physical demands','Tell no one unless necessary — Matthew 6:16-18 is direct on this','Drink water throughout the day','When hunger comes, treat it as a prompt to pray rather than a problem to solve','Break the fast with a simple, grateful meal — not a feast'],
-            recommendations: ['Your first fast will feel harder than subsequent ones — this is normal','Expect unusual mental clarity in the afternoon hours','Do not announce the fast before or discuss it after — the secrecy is part of the discipline'],
-            commonErrors: ['Breaking the fast for comfort rather than genuine physical necessity','Using the fast as a weight-loss technique — it is a spiritual act, not a diet','Not replacing meal times with prayer — fasting without prayer is just skipping meals'],
+            howTo: ['Do not fast from food if you are pregnant or breastfeeding, under 18, have type 1 diabetes, or have ever had an eating disorder. If you take medicine or have any health condition, ask your doctor first. You can give up something else for the day and pray.','Stop and eat if you feel faint, shaky or confused. Get medical help if it does not pass.','Choose a day with no significant physical demands','Do not fast to be noticed (Matthew 6:16-18). For a full-day fast, quietly tell one person for safety.','Drink water throughout the day','When hunger comes, treat it as a prompt to pray rather than a problem to solve','Break the fast with a simple, grateful meal — not a feast'],
+            recommendations: ['Your first fast will feel harder than subsequent ones — this is normal','Do not make a show of it.'],
+            commonErrors: ['Pushing on when your body is telling you to stop.','Using the fast as a weight-loss technique — it is a spiritual act, not a diet','Not replacing meal times with prayer — fasting without prayer is just skipping meals'],
             sources: ['Matthew 6:16-18','Luke 4:1-2','Whitney, D. "Spiritual Disciplines for the Christian Life"'] } },
         { id: 'vf_2', text: 'Establish a monthly fasting rhythm — one fast per month for 3 consecutive months',
           guidance: {
-            howTo: ['Choose a fixed day each month so it requires no repeated decision','Plan your prayer focus for each fast before the day arrives — write it down','Keep a brief journal entry after each fast: what did you pray for? what did you notice? what was hard?','After 3 months, evaluate: extend, adjust, or continue as is'],
+            howTo: ['Do not fast from food if you are pregnant or breastfeeding, under 18, have type 1 diabetes, or have ever had an eating disorder. If you take medicine or have any health condition, ask your doctor first. You can give up something else for the day and pray.','Stop and eat if you feel faint, shaky or confused. Get medical help if it does not pass.','Choose a fixed day each month so it requires no repeated decision','Plan your prayer focus for each fast before the day arrives — write it down','Keep a brief journal entry after each fast: what did you pray for? what did you notice? what was hard?','After 3 months, evaluate: extend, adjust, or continue as is'],
             recommendations: ['Monthly fasting is historically normal for Christians — it need not feel extraordinary','The pattern matters more than the length — consistency over time shapes the soul more than occasional intensity','A journal entry after each fast builds the habit into something you can look back on and grow from'],
             commonErrors: ['Making it too long or dramatic before establishing the basic pattern','Abandoning after one hard fast — the second is always easier than the first','Treating it as a spiritual achievement — fasting is an act of humility, not a spiritual credit'],
             sources: ['Matthew 6:16-18','Whitney, D. "Spiritual Disciplines for the Christian Life"','Luther — Large Catechism, on fasting'] } }
@@ -1579,7 +1579,7 @@ const VP_PATHWAYS_DATA = {
         { id: 'tdm_1', text: 'Delete every app on your phone you have not used intentionally in 30 days — remove social media apps entirely for 30 days',
           guidance: {
             howTo: ['Go through every app on your phone','Delete any app you have not opened with a specific purpose in the past 30 days','Remove all social media apps — not deactivate, delete','Access social media only from a desktop browser if needed, with a defined time limit'],
-            recommendations: ['The friction of opening a browser instead of an app reduces mindless use by 80%','If you are afraid to delete an app, that fear is evidence you should delete it','A Light Phone or similar minimal device is the end state — start by removing apps'],
+            recommendations: ['Opening a browser takes more effort than tapping an app, which gives you a moment to choose.','If you are afraid to delete an app, that fear is evidence you should delete it','A Light Phone or similar minimal device is the end state — start by removing apps'],
             commonErrors: ['Keeping apps "just in case" — you will reinstall the ones you truly need','Deactivating instead of deleting — one tap reinstalls and the habit returns','Replacing one time-wasting app with another'],
             sources: ['Newport, C. "Digital Minimalism"','Romans 12:2','Philippians 4:8'] } },
         { id: 'tdm_2', text: 'Curate your information intake — unsubscribe from every email list you do not read intentionally and define what you will and will not consume online',
@@ -1613,23 +1613,23 @@ const VP_PATHWAYS_DATA = {
     },
     {
       id: 'tech_technology_sabbath',
-      title: 'Technology Sabbath',
-      description: 'Rest from technology is an expression of the Sabbath principle — declaring that your life does not depend on constant connectivity. This pathway establishes a weekly, structured rest from screens.',
+      title: 'Weekly Screen Rest',
+      description: 'A planned day each week without recreational screens. This is a practical habit, not a command from God.',
       difficulty: 'Intermediate', scoreThreshold: 80, priority: 4, prerequisites: ['tech_digital_minimalism'], reward: 10,
-      scriptureText: 'Remember the Sabbath day, to keep it holy.', scriptureRef: 'Exodus 20:8',
+      scriptureNote: 'After a busy time, Jesus told His disciples to rest.', scriptureRef: 'Mark 6:31',
       tasks: [
         { id: 'tts_1', text: 'Practice one full day per week with no recreational screen use for 4 consecutive weeks — plan the day in advance',
           guidance: {
-            howTo: ['Choose and commit to a fixed day — Sunday is natural for Christians','Define "recreational screen use": no social media, streaming, YouTube, gaming, or news scrolling','Plan what you will do instead before the day arrives: worship, family, nature, reading, prayer, handwork, cooking','Leave your phone at home or in a drawer — do not carry it'],
-            recommendations: ['Plan the day fully in advance — boredom without a plan causes failure by noon','The discomfort in the first hour reveals how dependent you have become — sit with it','Screens are not sinful on the Sabbath; the discipline is habitual rest from constant connectivity'],
-            commonErrors: ['Allowing "just one exception" that becomes three','Not planning alternative activities — nature abhors a vacuum','Treating it as a rule rather than a gift — Sabbath is rest, not punishment'],
-            sources: ['Exodus 20:8','Mark 2:27','Newport, C. "Digital Minimalism"'] } },
-        { id: 'tts_2', text: 'After 4 weeks, write what the technology Sabbath revealed — then decide whether to make it permanent',
+            howTo: ['Choose a fixed day that works for your week','Define "recreational screen use": no social media, streaming, YouTube, gaming, or news scrolling','Plan what you will do instead before the day arrives: worship, family, nature, reading, prayer, handwork, cooking','Leave your phone at home or in a drawer — do not carry it'],
+            recommendations: ['Plan the day fully in advance — boredom without a plan causes failure by noon','The discomfort in the first hour reveals how dependent you have become — sit with it','Screens are not sinful. The point is a regular break from them'],
+            commonErrors: ['Allowing "just one exception" that becomes three','Not planning alternative activities — nature abhors a vacuum','Treating it as a rule from God. It is a practical habit'],
+            sources: ['Mark 6:31','Newport, C. "Digital Minimalism"'] } },
+        { id: 'tts_2', text: 'After 4 weeks, write what the weekly screen rest showed you — then decide whether to make it permanent',
           guidance: {
-            howTo: ['Write: what was hard? what was surprisingly good? what did I miss that was worth missing? what did I not miss at all?','Identify: which digital habits returned Monday morning that you wish had not?','Decide: continue as is, adjust the day or boundaries, or make it a permanent practice','Share your findings with one person who might benefit from the practice'],
-            recommendations: ['The reflection is as important as the practice — the Sabbath is meant to teach you about the rest of the week','The things you did not miss are the best candidates for permanent removal','What you share with someone else becomes more real and lasting to you'],
+            howTo: ['Write: what was hard? what was surprisingly good? what did I miss that was worth missing? what did I not miss at all?','Identify: which digital habits returned the next morning that you wish had not?','Decide: continue as is, adjust the day or boundaries, or make it a permanent practice','Share your findings with one person who might benefit from the practice'],
+            recommendations: ['The reflection is as important as the practice — it can show you something about the rest of your week','The things you did not miss are the best candidates for permanent removal','What you share with someone else becomes more real and lasting to you'],
             commonErrors: ['Completing 4 weeks and reverting to full digital consumption without reflection','Not writing the evaluation — it prevents the insight from landing','Treating the end of 4 weeks as graduation rather than the beginning of a decision'],
-            sources: ['Exodus 20:8','Mark 2:27','Newport, C. "Digital Minimalism"'] } }
+            sources: ['Mark 6:31','Newport, C. "Digital Minimalism"'] } }
       ]
     }
   ],
@@ -1684,7 +1684,7 @@ const VP_PATHWAYS_DATA = {
             ],
             sources: [
               'Acts 8:26-38 — Philip and the Ethiopian eunuch',
-              'Lutheran Church Missouri Synod — lcms.org/find-a-church'
+              'Lutheran Church Missouri Synod — <a href="https://locator.lcms.org" target="_blank" rel="noopener">locator.lcms.org</a>'
             ]
           }
         }
@@ -1752,7 +1752,7 @@ const VP_PATHWAYS_DATA = {
         { id: 'ssc_1', text: 'Attend a confessional Lutheran church service this Sunday',
           guidance: {
             howTo: [
-              'Find a congregation near you at lcms.org/find-a-church',
+              'Find a congregation near you at <a href="https://locator.lcms.org" target="_blank" rel="noopener">locator.lcms.org</a>',
               'Arrive a few minutes early — introduce yourself to someone',
               'Follow the liturgy as best you can — do not worry about doing it perfectly',
               'Stay for any fellowship time after the service'
@@ -1770,7 +1770,7 @@ const VP_PATHWAYS_DATA = {
             sources: [
               'Hebrews 10:24-25',
               'Luther\'s Small Catechism — On the Church',
-              'lcms.org/find-a-church'
+              '<a href="https://locator.lcms.org" target="_blank" rel="noopener">locator.lcms.org</a>'
             ] } },
         { id: 'ssc_2', text: 'Attend 4 consecutive Sundays and request a meeting with the pastor',
           guidance: {
@@ -1990,7 +1990,7 @@ window.vpGoHome = function() {
           <div style="font-size:0.85em;color:#888;margin-bottom:2px;">${focus.skillName}</div>
           <div style="font-weight:bold;margin-bottom:6px;">${focus.title}</div>
           <div style="font-size:0.82em;color:#333;margin-bottom:12px;line-height:1.5;">${focus.description}</div>
-          <label class="link-button" style="cursor:pointer;" onclick="vpShowPathwayDetail('${focus.id}')">Open Pathway &rarr;</label>
+          <button type="button" class="link-button" style="cursor:pointer;" onclick="vpShowPathwayDetail('${focus.id}')">Open Pathway &rarr;</button>
         </div>`;
     } else {
       focusBlock = `
@@ -2025,8 +2025,8 @@ window.vpGoHome = function() {
           <textarea id="vp-reflection-input" rows="3"
             style="width:100%;box-sizing:border-box;font-family:inherit;font-size:0.85em;padding:4px 6px;border:1px dotted #808080;background:#d4d0c8;resize:vertical;"></textarea>
           <div style="margin-top:6px;display:flex;gap:8px;">
-            <label class="link-button" style="cursor:pointer;" onclick="vpSaveReflection()">Save</label>
-            <label class="link-button" style="cursor:pointer;color:#888;" onclick="vpSkipReflection()">Skip</label>
+            <button type="button" class="link-button" style="cursor:pointer;" onclick="vpSaveReflection()">Save</button>
+            <button type="button" class="link-button" style="cursor:pointer;color:#888;" onclick="vpSkipReflection()">Skip</button>
           </div>
         </div>`;
     }
@@ -2038,7 +2038,7 @@ window.vpGoHome = function() {
           <input id="vp-name-set" type="text" placeholder="Enter your name"
             style="font-family:inherit;font-size:0.9em;padding:4px 8px;border:1px dotted #808080;background:#d4d0c8;width:180px;box-sizing:border-box;"
             onkeydown="if(event.key==='Enter')vpSetName()">
-          <label class="link-button" style="cursor:pointer;" onclick="vpSetName()">Save</label>
+          <button type="button" class="link-button" style="cursor:pointer;" onclick="vpSetName()">Save</button>
         </div>
       </div>` : '';
 
@@ -2097,7 +2097,7 @@ window.vpGoHome = function() {
   }
   pane.innerHTML = `<div id="default-msg" style="padding:24px 20px;max-width:420px;">
   <p style="font-family:'MS UI Gothic',monospace;font-size:0.95em;color:#333;margin:0 0 10px;font-weight:bold;letter-spacing:0.03em;">What is Pilgrim Pace?</p>
-  <p style="font-family:'MS UI Gothic',monospace;font-size:0.8em;color:#555;margin:0;line-height:1.7;letter-spacing:0.08em;">A faith-based personal operating system for intentional Christian living. Assess your life across 13 domains — Body, Mind, Finance, Vitality, Spirit, and more — then follow guided pathways toward growth in each area. New Users select <strong style="color:#444;">"Quick Start"</strong> on the menu to begin.</p>
+  <p style="font-family:'MS UI Gothic',monospace;font-size:0.8em;color:#555;margin:0;line-height:1.7;letter-spacing:0.08em;">A free self-assessment and habit tool for Christians, made by a Lutheran layman in Arkansas. No account needed. Your progress is saved in this browser. To begin, open <strong style="color:#444;">Pathways</strong> and choose <strong style="color:#444;">New User</strong>. Questions? <a href="mailto:contact@pilgrimpace.com">Contact</a></p>
 </div>`;
 };
 
@@ -2121,7 +2121,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const pane = document.getElementById('display-pane');
    if (pane) pane.innerHTML = `<div id="default-msg" style="padding:24px 20px;max-width:420px;">
   <p style="font-family:'MS UI Gothic',monospace;font-size:0.95em;color:#333;margin:0 0 10px;font-weight:bold;letter-spacing:0.03em;">What is Pilgrim Pace?</p>
-  <p style="font-family:'MS UI Gothic',monospace;font-size:0.8em;color:#555;margin:0;line-height:1.7;letter-spacing:0.08em;">A faith-based personal operating system for intentional Christian living. Assess your life across 13 domains — Body, Mind, Finance, Vitality, Spirit, and more — then follow guided pathways toward growth in each area. New Users select <strong style="color:#444;">"Quick Start"</strong> on the menu to begin.</p>
+  <p style="font-family:'MS UI Gothic',monospace;font-size:0.8em;color:#555;margin:0;line-height:1.7;letter-spacing:0.08em;">A free self-assessment and habit tool for Christians, made by a Lutheran layman in Arkansas. No account needed. Your progress is saved in this browser. To begin, open <strong style="color:#444;">Pathways</strong> and choose <strong style="color:#444;">New User</strong>. Questions? <a href="mailto:contact@pilgrimpace.com">Contact</a></p>
 </div>`;
   const v  = vpGetDailyScripture();
   const fs = document.getElementById('footer-scripture');
@@ -2188,6 +2188,9 @@ window.renderSkillTracker = function renderSkillTracker() {
     const refineBtn = (isEstimated && skill.completed)
       ? ` <a href="javascript:void(0)" class="link-button" style="font-size:0.78em;" onclick="startDomainRefinement('${skill.section}')">Refine</a>`
       : '';
+    const spiritNote = (skill.section === 'Spirit' && skill.completed)
+      ? `<div style="font-size:0.9em;color:#555;line-height:1.4;width:0;min-width:100%;">This number cannot tell you whether you are forgiven. Forgiveness rests on Christ's promise, not on this score.</div>`
+      : '';
     const scoreCell = skill.completed
       ? (isJustCompleted
           ? `<span id="vp-score-flash" style="${scoCol}color:#1a7a1a;align-self:flex-start;padding-top:1px;font-weight:bold;">${skill.score}/100 <span style="color:#1a7a1a;">&#8593;+${jc.reward}</span></span>`
@@ -2200,7 +2203,7 @@ window.renderSkillTracker = function renderSkillTracker() {
          onmouseleave="var s=document.getElementById('sidebar-desc');if(s)s.innerHTML='Click a section below';var sb=document.getElementById('sidebar-status');if(sb)sb.classList.remove('has-desc');this.style.background='';">
       <span style="${priCol}color:#888;align-self:flex-start;padding-top:1px;">${i + 1}</span>
       <div style="flex:1;">
-        <div>${skill.name}${estTag}${refineBtn}</div>
+        <div>${skill.name}${estTag}${refineBtn}</div>${spiritNote}
       </div>
       ${scoreCell}
     </div>`;
@@ -2215,7 +2218,7 @@ window.renderSkillTracker = function renderSkillTracker() {
     tierRef       = 'Psalm 139:23';
   } else if (overall < 20) {
     tierLabel     = 'Just Beginning';
-    tierBody      = 'Every great journey starts with honest self-examination. You\'ve already done the harder thing — you looked. God doesn\'t demand perfection; He asks for faithfulness. Pick one domain and start there. Show up again tomorrow.';
+    tierBody      = 'Every great journey starts with honest self-examination. You\'ve already done the harder thing — you looked. Pick one domain and start there. Show up again tomorrow.';
     tierScripture = 'He who began a good work in you will bring it to completion at the day of Jesus Christ.';
     tierRef       = 'Philippians 1:6';
   } else if (overall < 40) {
@@ -2230,7 +2233,7 @@ window.renderSkillTracker = function renderSkillTracker() {
     tierRef       = 'Galatians 6:9';
   } else if (overall < 80) {
     tierLabel     = 'Bearing Fruit';
-    tierBody      = 'Consistent effort over time produces real change. What your scores reflect isn\'t a number — it\'s sustained faithfulness. Go deeper now rather than wider. Mastery in the domains you\'ve claimed is more valuable than scattered effort.';
+    tierBody      = 'Consistent effort over time produces real change. Go deeper now rather than wider. Mastery in the domains you\'ve claimed is more valuable than scattered effort.';
     tierScripture = 'I am the vine; you are the branches. Whoever abides in me and I in him, he it is that bears much fruit, for apart from me you can do nothing.';
     tierRef       = 'John 15:5';
   } else {
@@ -2271,6 +2274,9 @@ window.renderSkillTracker = function renderSkillTracker() {
       Pathway complete — <strong>Save Progress</strong> below to keep your new score.
     </div>` : '';
 
+  const scoreNote = completedSkills.length ? `
+    <div style="${fs}color:#555;line-height:1.4;margin-bottom:10px;width:0;min-width:100%;">These scores are a rough guide based on your answers. Some questions count more than others. They are not a medical test, and they do not measure your faith or your standing before God. Finishing most pathways adds points.</div>` : '';
+
   pane.innerHTML = `
     <div>
     ${saveReminder}
@@ -2278,13 +2284,14 @@ window.renderSkillTracker = function renderSkillTracker() {
     <div style="display:flex;gap:28px;align-items:flex-start;">
       <div style="max-width:380px;flex-shrink:0;">
         <div style="${fs}margin-bottom:8px;">Overall: <strong style="color:darkred;">${overall}/100</strong></div>
+        ${scoreNote}
         ${header}
         <div>${rows}</div>
         <div style="${fs}margin-top:6px;display:flex;align-items:center;gap:12px;">
-          <label class="link-button" style="cursor:pointer;" onclick="vpSaveAndConfirm()">Save Progress</label>
-          <label class="link-button" style="cursor:pointer;" onclick="vpCopyForClaude()"
+          <button type="button" class="link-button" style="cursor:pointer;" onclick="vpSaveAndConfirm()">Save Progress</button>
+          <button type="button" class="link-button" style="cursor:pointer;" onclick="vpCopyForClaude()"
             onmouseenter="var s=document.getElementById('sidebar-desc');if(s)s.textContent='Claude is an AI assistant by Anthropic — recommended here for its depth and nuance with personal reflection. Copies your VP scores to clipboard; paste into claude.ai for tailored guidance.';var sb=document.getElementById('sidebar-status');if(sb)sb.classList.add('has-desc');"
-            onmouseleave="var s=document.getElementById('sidebar-desc');if(s)s.innerHTML='Click a section below';var sb=document.getElementById('sidebar-status');if(sb)sb.classList.remove('has-desc');">Ask Claude</label>
+            onmouseleave="var s=document.getElementById('sidebar-desc');if(s)s.innerHTML='Click a section below';var sb=document.getElementById('sidebar-status');if(sb)sb.classList.remove('has-desc');">Ask Claude</button>
           <span id="vp-save-label" style="color:#555;">${saveLabel ? 'Saved ' + saveLabel : ''}</span>
         </div>
         <div style="${fs}margin-top:8px;width:0;min-width:100%;overflow-wrap:anywhere;">
@@ -2375,6 +2382,7 @@ window.vpCopyForClaude = function() {
   const text =
 `Pilgrim Pace Snapshot — ${date}
 Overall: ${overallAvg}/100
+Scores are rough self-ratings, not a measure of faith.
 
 DOMAIN SCORES (priority order):
 ${domainLines}
@@ -2455,15 +2463,15 @@ window.vpShowPathwayDetail = function(pathwayId) {
       <p style="font-size:0.85em;margin:0 0 6px 0;"><strong>Tasks (${done}/${pw.tasks.length} completed)</strong></p>
       <div>${taskItems}</div>
       <div style="margin-top:14px;">
-        ${allDone ? `<label class="link-button" style="cursor:pointer;" onclick="vpCompletePathway('${pw.id}')">Complete Path</label>&nbsp;` : ''}
-        <label class="link-button" style="cursor:pointer;" onclick="renderSkillTracker()">&#8592; Back</label>
+        ${allDone ? `<button type="button" class="link-button" style="cursor:pointer;" onclick="vpCompletePathway('${pw.id}')">Complete Path</button>&nbsp;` : ''}
+        <button type="button" class="link-button" style="cursor:pointer;" onclick="renderSkillTracker()">&#8592; Back</button>
       </div>
       <div id="vp-guidance-panel" style="margin-top:16px;"></div>
     </div>`;
   if (window._vpStatusAnim) clearInterval(window._vpStatusAnim);
   const _sb = document.getElementById('sidebar-desc');
   if (_sb) {
-    const _scripture = '”' + pw.scriptureText + '” — ' + pw.scriptureRef;
+    const _scripture = (pw.scriptureNote || '”' + pw.scriptureText + '”') + ' — ' + pw.scriptureRef;
     const _frames = [
       '▲ ' + pw.skillName + '<br><span style=”color:#888;display:block;margin-top:4px;”>' + _scripture + '</span>',
       '△ ' + pw.skillName + '<br><span style=”color:#888;display:block;margin-top:4px;”>' + _scripture + '</span>'
@@ -2498,8 +2506,8 @@ window.vpShowGuidance = function(pathwayId, taskId) {
   panel.innerHTML = `
     <hr>
     <p style="font-size:0.85em;margin:0 0 6px 0;"><strong>Task Guidance</strong>
-      <label class="link-button" style="float:right;font-size:0.75em;cursor:pointer;"
-             onclick="document.getElementById('vp-guidance-panel').innerHTML=''">close</label>
+      <button type="button" class="link-button" style="float:right;font-size:0.75em;cursor:pointer;"
+             onclick="document.getElementById('vp-guidance-panel').innerHTML=''">close</button>
     </p>
     <p style="font-size:0.85em;font-style:italic;margin-bottom:8px;">${task.text}</p>
     ${sec('Step-by-Step',    g.howTo,         '-')}

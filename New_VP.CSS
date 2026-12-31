@@ -7,8 +7,8 @@ body {
   -webkit-font-smoothing: none;
   -moz-osx-font-smoothing: grayscale;
   image-rendering: pixelated;
-  height: 100vh;
-  overflow: hidden;
+  min-height: calc(100vh - 16px);
+  position: relative;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -190,7 +190,7 @@ summary:hover {
 /* The Content Container on the right */
 .content-window {
   flex-grow: 1;
-  padding: 10px 16px 10px 200px;
+  padding: 10px 16px 100px 200px;
   color: black;
   min-height: 450px;
 }
@@ -260,9 +260,9 @@ summary:hover {
 }
 
 #page-seal {
-  position: fixed;
-  bottom: 4px;
-  right: 50px;
+  position: absolute;
+  bottom: -4px;
+  right: 42px;
   z-index: 10;
 }
 
@@ -340,17 +340,17 @@ summary:hover {
 
 footer {
   font-size: 0.75em;
-  color: #666;
+  color: #555;
   padding: 12px 8px 24px;
   margin-top: 8px;
   padding-right: 115px;
 }
 
 footer a {
-  color: #666;
+  color: #555;
   border: none;
   padding: 0;
-  text-decoration: none;
+  text-decoration: underline;
 }
 
 footer a:hover {
@@ -370,6 +370,10 @@ footer a:hover {
   border: 1px dotted #808080;
   background: none;
   cursor: pointer;
+  /* so <button> looks and measures the same as a link or label */
+  font: inherit;
+  box-sizing: content-box;
+  border-radius: 0;
 }
 
 .link-button:hover {
@@ -427,8 +431,7 @@ hr {
 @media (max-width: 640px) {
 
   body {
-    height: auto;
-    overflow-y: auto;
+    min-height: 0;
     overflow-x: hidden;
     font-size: 15px;
     margin: 4px;

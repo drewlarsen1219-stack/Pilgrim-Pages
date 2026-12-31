@@ -3,7 +3,7 @@ const assessmentData = [
   // === BODY ===
 
   { id: 1, section: "Body", text: "How would you rate your current overall physical health?", type: "scale", weight: 8, scaleLabels: ["Very Poor", "Excellent"] },
-  { id: 2, section: "Body", text: "Do you have any chronic health conditions (diabetes, heart disease, autoimmune, etc.)?", type: "yn", weight: 6, reverse: true },
+  { id: 2, section: "Body", text: "Do you have any chronic health conditions (diabetes, heart disease, autoimmune, etc.)?", type: "yn", weight: 0, reverse: true },
   { id: 3, section: "Body", text: "Are your chronic conditions well-managed with your doctor?", type: "yn", weight: 5, showIf: { id: 2, answer: 'yes' } },
   { id: 3.5, section: "Body", text: "Do you struggle with mental health challenges such as depression, anxiety, ADHD, or similar conditions?", type: "yn", weight: 0 },
   { id: 3.6, section: "Body", text: "Are you actively pursuing appropriate care — therapy, medication, or professional support — for your mental health?", type: "yn", weight: 9, showIf: { id: 3.5, answer: 'yes' } },
@@ -57,7 +57,7 @@ const assessmentData = [
   { id: 46.5, section: "Body", text: "Do you struggle with behavioral compulsions — pornography, gambling, compulsive spending, or similar addictive behaviors?", type: "yn", weight: 8, reverse: true },
   { id: 47, section: "Body", text: "Do you rely on caffeine to function (more than 2-3 cups of coffee per day)?", type: "yn", weight: 3, reverse: true },
 
-  { id: 48, section: "Body", text: "Do you experience chronic pain (back, neck, joints) that affects daily life?", type: "yn", weight: 7, reverse: true },
+  { id: 48, section: "Body", text: "Do you experience chronic pain (back, neck, joints) that affects daily life?", type: "yn", weight: 0, reverse: true, fullOnly: true },
   { id: 49, section: "Body", text: "Do you have good posture when sitting and standing?", type: "yn", weight: 4 },
   { id: 50, section: "Body", text: "Do you experience frequent headaches or migraines?", type: "yn", weight: 4, reverse: true },
   { id: 51, section: "Body", text: "Can you touch your toes with straight legs?", type: "yn", weight: 3 },
@@ -172,7 +172,8 @@ const assessmentData = [
   { id: 131, section: "Heart", text: "Do you express your emotions in healthy ways?", type: "yn", weight: 8 },
   { id: 132, section: "Heart", text: "Do you suppress or bottle up your emotions?", type: "yn", weight: 7, reverse: true },
   { id: 133, section: "Heart", text: "Do you experience frequent anxiety or worry?", type: "yn", weight: 7, reverse: true },
-  { id: 134, section: "Heart", text: "Do you experience depression or persistent sadness?", type: "yn", weight: 8, reverse: true },
+  { id: 134, section: "Heart", text: "Do you experience depression or persistent sadness?", type: "yn", weight: 8, reverse: true,
+    note: 'If you are struggling, talk to your pastor or a doctor. If you think about hurting yourself, or are in crisis, call or text <a href="tel:988">988</a> (US), or call 911 if you are in danger now.' },
   { id: 135, section: "Heart", text: "Are you able to regulate your emotions — calm yourself when upset?", type: "yn", weight: 7 },
   { id: 136, section: "Heart", text: "Do you have healthy coping mechanisms for stress?", type: "yn", weight: 7 },
 
@@ -626,7 +627,8 @@ const assessmentData = [
 
 
 // === QUICK SCAN IDS ===
-// Questions shown in Quick Scan mode. Gate questions (weight: 0) always show regardless.
+// Questions shown in Quick Scan mode. Gate questions (weight: 0) always show regardless,
+// except those marked fullOnly, which are not gates.
 const QUICK_SCAN_IDS = new Set([
   // Body
   1, 2, 3, 3.5, 3.6, 7, 8, 20, 43, 46.5,
@@ -664,6 +666,26 @@ let assessmentMode  = 'full';  // 'full' | 'quick' | 'refine'
 let vpRefineSection = null;
 let vpPendingTarget    = null;   // what the start screen on display will start
 let vpAssessmentTarget = null;   // whose profile the running assessment will update
+let vpAnswersSaved     = '';     // the answers as last saved to, or loaded from, a file
+
+
+// === LEAVE WARNING ===
+// Warns before the page closes, but only while the screen still leads to answers
+// that are not in a file. Email and phone links don't leave the page, so skip those.
+const VP_ANSWER_SCREEN = ['handleAnswer(', 'renderQuestion(', 'resumeFromSave(', 'showResults(', 'enterPathwaysMode(']
+  .map(fn => `#display-pane [onclick^="${fn}"]`).join(',');
+let vpContactClickAt = 0;
+
+document.addEventListener('click', e => {
+  if (e.target.closest('a[href^="mailto:"], a[href^="tel:"]')) vpContactClickAt = Date.now();
+}, true);
+
+window.addEventListener('beforeunload', e => {
+  if (Date.now() - vpContactClickAt < 1000) return;
+  if (!document.querySelector(VP_ANSWER_SCREEN)) return;
+  const now = JSON.stringify(userAnswers);
+  if (now !== '{}' && now !== vpAnswersSaved) e.preventDefault();
+});
 
 
 // === SKIP LOGIC ===
@@ -685,7 +707,7 @@ function shouldSkipForTier(q) {
     return q.section !== vpRefineSection &&
       !assessmentData.some(d => d.section === vpRefineSection && d.showIf && d.showIf.id === q.id);
   }
-  if (q.weight === 0) return false; // gate questions always show
+  if (q.weight === 0 && !q.fullOnly) return false; // gate questions always show
   if (assessmentMode === 'quick') return !QUICK_SCAN_IDS.has(q.id);
   return false;
 }
@@ -737,11 +759,12 @@ window.showContent = function showContent(section) {
       <div class="assessment-container">
         <p>About the Owner</p>
         <p>Follower of Jesus Christ. Confessional Lutheran (LCMS). Husband and Outdoor Guide based in Northwest Arkansas.</p>
+        <p>This is a personal site, not an official LCMS site. Questions? <a href="mailto:contact@pilgrimpace.com">Contact</a></p>
         <hr>
         <p>About Pilgrim Pace</p>
-        <p>Pilgrim Pace is a Personal Operating System designed for intentional Christian living, built on vocational stewardship and a progression system called Pathways. New users begin with a questionnaire that establishes a personalized starting point; returning users log in with a saved file and pick up where they left off. As users complete real-world tasks and log their progress, new pathways are unlocked.</p>
+        <p>Pilgrim Pace is a Personal Operating System designed for intentional Christian living, built on vocational stewardship and a progression system called Pathways. New users begin with a questionnaire that establishes a personalized starting point; returning users open their saved progress and pick up where they left off. As users complete real-world tasks and log their progress, new pathways are unlocked.</p>
         <hr>
-        <p><strong>New users</strong> can now get started by opening <u>+Pathways</u>, selecting <u>New User</u>, and completing the questionnaire. It is a thorough assessment of a user's life experiences across areas like health, faith, and status — the results establish a personalized starting point in the system. Progress is saved so the questionnaire can be paused and picked up at any time.</p>
+        <p><strong>New users</strong> can now get started by opening <u>+Pathways</u>, selecting <u>New User</u>, and completing the questionnaire. It is a thorough assessment of a user's life experiences across areas like health, faith, and status — the results establish a personalized starting point in the system. To pause partway, click <strong>Save</strong>. It downloads a file you can load later to pick up where you stopped. Answers are not kept if you leave the questionnaire without saving.</p>
       </div>`;
   } else if (section === 'library') {
     pane.innerHTML = `
@@ -889,7 +912,7 @@ function showStartScreen(target) {
         ${pathChoice("window.vpStartAssessment('quick')", 'Quick Scan &rarr;', retake
           ? '~15 min &mdash; Replaces all your scores with estimates, refine any domain later'
           : '~15 min &mdash; Estimated scores, refine any domain later')}
-        ${pathChoice("window.vpStartAssessment('full')", 'Full Assessment &rarr;', '~45 min &mdash; Accurate scores, complete picture')}
+        ${pathChoice("window.vpStartAssessment('full')", 'Full Assessment &rarr;', '~45 min &mdash; Every question that applies to you')}
       </div>
       ${back}
     </div>`;
@@ -923,21 +946,21 @@ function renderQuestion() {
   if (q.type === 'yn') {
     const prev = userAnswers[q.id];
     inputHtml = `
-      <label class="link-button" style="cursor:pointer;${prev==='yes'?' background:darkred;color:white;':''}" onclick="handleAnswer('yes')">Yes</label>
-      <label class="link-button" style="cursor:pointer;${prev==='no'?' background:darkred;color:white;':''}" onclick="handleAnswer('no')">No</label>
+      <button type="button" class="link-button" style="cursor:pointer;${prev==='yes'?' background:darkred;color:white;':''}" onclick="handleAnswer('yes')">Yes</button>
+      <button type="button" class="link-button" style="cursor:pointer;${prev==='no'?' background:darkred;color:white;':''}" onclick="handleAnswer('no')">No</button>
     `;
   } else if (q.type === 'yn_na') {
     const prev = userAnswers[q.id];
     inputHtml = `
-      <label class="link-button" style="cursor:pointer;${prev==='yes'?' background:darkred;color:white;':''}" onclick="handleAnswer('yes')">Yes</label>
-      <label class="link-button" style="cursor:pointer;${prev==='no'?' background:darkred;color:white;':''}" onclick="handleAnswer('no')">No</label>
-      <label class="link-button" style="cursor:pointer;${prev==='na'?' background:darkred;color:white;':''}" onclick="handleAnswer('na')">N/A</label>
+      <button type="button" class="link-button" style="cursor:pointer;${prev==='yes'?' background:darkred;color:white;':''}" onclick="handleAnswer('yes')">Yes</button>
+      <button type="button" class="link-button" style="cursor:pointer;${prev==='no'?' background:darkred;color:white;':''}" onclick="handleAnswer('no')">No</button>
+      <button type="button" class="link-button" style="cursor:pointer;${prev==='na'?' background:darkred;color:white;':''}" onclick="handleAnswer('na')">N/A</button>
     `;
   } else if (q.type === 'scale') {
     const labels = q.scaleLabels || ['', ''];
     const prev = userAnswers[q.id];
     const btns = [1,2,3,4,5].map(n =>
-      `<label class="link-button" style="cursor:pointer;min-width:28px;text-align:center;${prev===n?' background:darkred;color:white;':''}" onclick="handleAnswer(${n})">${n}</label>`
+      `<button type="button" class="link-button" style="cursor:pointer;min-width:28px;text-align:center;${prev===n?' background:darkred;color:white;':''}" onclick="handleAnswer(${n})">${n}</button>`
     ).join(' ');
     inputHtml = `
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -950,7 +973,7 @@ function renderQuestion() {
     const prev = userAnswers[q.id];
     inputHtml = q.options.map((opt, i) => {
       const label = q.optionLabels ? q.optionLabels[i] : opt;
-      return `<label class="link-button" style="cursor:pointer;${prev===opt?' background:darkred;color:white;':''}" onclick="handleAnswer(${opt})">${label}</label>`;
+      return `<button type="button" class="link-button" style="cursor:pointer;${prev===opt?' background:darkred;color:white;':''}" onclick="handleAnswer(${opt})">${label}</button>`;
     }).join(' ');
   }
 
@@ -960,16 +983,17 @@ function renderQuestion() {
       <h3>Pathfinder Assessment${modeLabel}</h3>
       <p>Progress: ${progress}%</p>
       <hr>
-      <p class="question-text">${q.text}</p>
+      <p class="question-text" tabindex="-1" style="outline:none;">${q.text}</p>
+      ${q.note ? `<p style="font-size:0.82em;">${q.note}</p>` : ''}
       <br>
       <div class="answer-zone">${inputHtml}</div>
       <hr>
       <div class="save-load-zone">
-        <label class="link-button" style="cursor:pointer;${currentQuestionIndex === 0 ? 'opacity:0.4;pointer-events:none;' : ''}" onclick="prevQuestion()">&#8592; Back</label>
+        <button type="button" class="link-button" style="cursor:pointer;${currentQuestionIndex === 0 ? 'opacity:0.4;pointer-events:none;' : ''}"${currentQuestionIndex === 0 ? ' disabled' : ''} onclick="prevQuestion()">&#8592; Back</button>
         &nbsp;
-        <label class="link-button" style="cursor:pointer;" onclick="saveProgress()">Save</label>
+        <button type="button" class="link-button" style="cursor:pointer;" onclick="saveProgress()">Save</button>
         &nbsp;
-        <label class="link-button" style="cursor:pointer;">
+        <label class="link-button" style="cursor:pointer;"${VP_FILE_KEYS}>
           Load<input type="file" accept=".json" onchange="loadProgress(event)" style="display:none;">
         </label>
       </div>
@@ -980,12 +1004,18 @@ function renderQuestion() {
 
 // === ANSWER HANDLING ===
 
+// Keeps keyboard users at the question instead of the top of the page
+function focusQuestion() {
+  document.querySelector('.question-text').focus();
+}
+
 function handleAnswer(val) {
   userAnswers[assessmentData[currentQuestionIndex].id] = val;
   const next = advanceTo(currentQuestionIndex + 1);
   if (next < assessmentData.length) {
     currentQuestionIndex = next;
     renderQuestion();
+    focusQuestion();
   } else {
     showResults();
   }
@@ -996,6 +1026,7 @@ function prevQuestion() {
   if (prev >= 0) {
     currentQuestionIndex = prev;
     renderQuestion();
+    focusQuestion();
   }
 }
 
@@ -1019,6 +1050,7 @@ function saveProgress() {
   a.download = 'pathfinder-progress.json';
   a.click();
   URL.revokeObjectURL(url);
+  vpAnswersSaved = JSON.stringify(userAnswers);
 
   // With a save in this browser, New User asks a question first
   const choice = vpAssessmentTarget.kind === 'retake' ? 'choose <strong>Retake, keep my progress</strong>, '
@@ -1035,7 +1067,7 @@ function saveProgress() {
       <p>Your progress file has been downloaded as <strong>pathfinder-progress.json</strong>.</p>
       <p>${returnSteps}</p>
       <hr>
-      <label class="link-button" style="cursor:pointer;" onclick="resumeFromSave()">&#8592; Return to Assessment</label>
+      <button type="button" class="link-button" style="cursor:pointer;" onclick="resumeFromSave()">&#8592; Return to Assessment</button>
     </div>
   `;
 }
@@ -1104,6 +1136,7 @@ function loadProgress(event) {
         throw new Error('This older save file does not match the assessment you started.');
       }
 
+      vpAnswersSaved = JSON.stringify(userAnswers);
       const savedDate = saveData.savedAt ? new Date(saveData.savedAt).toLocaleDateString() : 'unknown date';
       const progress = Math.round((currentQuestionIndex / assessmentData.length) * 100);
 
@@ -1115,7 +1148,7 @@ function loadProgress(event) {
           <p>Restored progress from <strong>${savedDate}</strong>. ${targetLine()}</p>
           <p>You are at question <strong>${currentQuestionIndex + 1}</strong> of ${assessmentData.length} &mdash; ${progress}% complete.</p>
           <hr>
-          <label class="link-button" style="cursor:pointer;" onclick="renderQuestion()">&#9658; Continue Assessment</label>
+          <button type="button" class="link-button" style="cursor:pointer;" onclick="renderQuestion()">&#9658; Continue Assessment</button>
         </div>
       `;
     } catch (err) {
@@ -1127,9 +1160,9 @@ function loadProgress(event) {
           <hr>
           <p>Could not read the save file: <em>${vpEscape(err.message)}</em></p>
           <hr>
-          <label class="link-button" style="cursor:pointer;" onclick="renderQuestion()">&#8592; Return to Assessment</label>
+          <button type="button" class="link-button" style="cursor:pointer;" onclick="renderQuestion()">&#8592; Return to Assessment</button>
           &nbsp;
-          <label class="link-button" style="cursor:pointer;" onclick="restartAssessment()">Start Over</label>
+          <button type="button" class="link-button" style="cursor:pointer;" onclick="restartAssessment()">Start Over</button>
         </div>
       `;
     }
@@ -1225,10 +1258,11 @@ function showResults() {
       <p>${subtext} ${targetLine()}</p>
       <hr>
       <div style="margin:5px 0;">${scoreRows}</div>
+      <p style="font-size:0.82em;">These scores are a rough guide based on your answers. Some questions count more than others. They are not a medical test, and they do not measure your faith or your standing before God. If you are struggling, talk to your pastor or a doctor. If you think about hurting yourself, or are in crisis, call or text <a href="tel:988">988</a> (US), or call 911 if you are in danger now. For help finding drug or alcohol treatment: <a href="tel:18006624357">1-800-662-4357</a>, free, day or night.</p>
       <hr>
-      <label class="link-button" style="cursor:pointer;" onclick="enterPathwaysMode()">Continue &rarr;</label>
+      <button type="button" class="link-button" style="cursor:pointer;" onclick="enterPathwaysMode()">Continue &rarr;</button>
       &nbsp;
-      <label class="link-button" style="cursor:pointer;" onclick="restartAssessment()">Restart</label>
+      <button type="button" class="link-button" style="cursor:pointer;" onclick="restartAssessment()">Restart</button>
     </div>
   `;
 }
